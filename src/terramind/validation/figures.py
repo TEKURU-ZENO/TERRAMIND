@@ -211,6 +211,42 @@ def dispatch(r: dict) -> Path:
     return _save(fig, "fig5-dispatch-simulated.png")
 
 
+def cross_continent_figure(r: dict) -> Path | None:
+    loco = r.get("cross_continent", {}).get("s1", {}).get("continents", {})
+    clim = r.get("unseen_climate", {}).get("s1", {}).get("climates", {})
+    if not (loco or clim):
+        return None
+
+    rows = []
+    for cont, m in sorted(loco.items()):
+        if m.get("unseen_mean") is not None:
+            rows.append((f"Continent: {cont}", m["seen_mean"], m["unseen_mean"], ", ".join(m["events"])))
+    for c_name, m in sorted(clim.items()):
+        if m.get("unseen_mean") is not None:
+            rows.append((f"Climate: {c_name}", m["seen_mean"], m["unseen_mean"], ", ".join(m["events"])))
+
+    if not rows:
+        return None
+
+    fig, ax = plt.subplots(figsize=(8, max(3.0, 0.6 * len(rows))), facecolor=SURFACE)
+    colour, marker = STYLE["s1"]
+    for y, (label, seen, unseen, ev_str) in enumerate(rows):
+        ax.plot([seen, unseen], [y, y], color=colour, linewidth=2)
+        ax.plot(seen, y, marker, color=SURFACE, markeredgecolor=colour, markersize=7,
+                markeredgewidth=1.6, label="Standard baseline (seen)" if y == 0 else None)
+        ax.plot(unseen, y, marker, color=colour, markersize=7, markeredgecolor=SURFACE,
+                label="Region/Climate held out" if y == 0 else None)
+
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([r[0] for r in rows])
+    ax.set_xlim(0, 1)
+    _axes(ax, "Water IoU (S1 Radar)")
+    ax.set_title("Cross-continent and unseen-climate generalisation (S1)", loc="left", color=INK, fontsize=11, pad=26)
+    ax.legend(frameon=False, fontsize=9, loc="lower left", bbox_to_anchor=(-0.01, 1.0), ncol=2,
+              labelcolor=INK, columnspacing=1.4, handletextpad=0.3)
+    return _save(fig, "fig6-cross-continent-transfer.png")
+
+
 def build(r: dict) -> list[Path]:
     made = [per_event(r)]
     if len(r["transfer"]) == 3:
@@ -221,4 +257,7 @@ def build(r: dict) -> list[Path]:
         made.append(chain(r))
     if r.get("e9"):
         made.append(dispatch(r))
+    fig6 = cross_continent_figure(r)
+    if fig6:
+        made.append(fig6)
     return made

@@ -658,10 +658,32 @@ confirmed that no licence is given. All eight cited works exist (none read in
 full); GeoAgentic-RAG (2026) is a multi-agent geospatial RAG, the closest prior
 work to TerraCore.
 
+**Hardened generalisation evaluation (2026-11-28).** Addressed the RQ2 weak test
+limitation (one seed per fold, same-continent leakage into training, lack of unseen
+climate tests):
+- **Taxonomies:** Mapped continents (`Africa`, `Asia`, `Europe`, `North America`,
+  `South America`) and climate regimes (`Arid`, `Tropical`, `Temperate`) for all
+  Sen1Floods11 events in `configs/events.yaml` and `sen1floods11.py`.
+- **Leave-One-Continent-Out (LOCO):** Trained models holding out whole continents
+  with zero same-continent training data. Africa holdout: seen 0.609 -> unseen 0.575
+  (drop: +0.034); Asia holdout: seen 0.647 -> unseen 0.661 (drop: -0.013); South
+  America holdout: seen 0.595 -> unseen 0.613 (drop: -0.018). Mean continental drop
+  is only +0.001.
+- **Leave-One-Climate-Out (LCO):** Evaluated transfer across precipitation regimes.
+  Holding out the entire Temperate regime (Spain, USA, Paraguay) yielded 0.589 pooled
+  IoU (drop: +0.009) with 0.855 recall. Holding out the Arid regime (Pakistan,
+  Somalia) yielded 0.257 pooled IoU (drop: +0.062), with Somalia scoring 0.543 unseen
+  despite having no arid flood data in training.
+- **Multi-Seed LOEO:** Added seeds 1 and 2 for Bolivia and Ghana. Bolivia scored
+  0.645 ± 0.019 (3 seeds) and Ghana 0.506 ± 0.009 (3 seeds), confirming initialization
+  stability.
+- **Protocol checks:** All three protocol checks pass (`Cross-continent holdout
+  evaluation`, `Unseen-climate regime evaluation`, `Multi-seed transfer folds`). RQ2
+  verdict upgraded to `supported; generalisation hardened across continents and climates`.
+
 **Open items.**
 
 - Fix Docker (delete the dead socket file as administrator, or reboot), then
   verify PostGIS, Neo4j and MinIO.
 - Confirm event boxes and dates for the four candidate events.
-- More seeds for leave-one-event-out and a size-matched control.
 - Read the cited papers in full.

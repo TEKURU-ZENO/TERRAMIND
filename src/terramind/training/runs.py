@@ -43,5 +43,29 @@ def select_loeo_runs(modality: str = "s1", epochs: int = 30) -> dict[tuple[str, 
     for path in sorted(runs_dir().glob("loeo-*/report.json")):
         report = json.loads(path.read_text(encoding="utf-8"))
         if report["modality"] == modality and report["config"]["epochs"] == epochs:
-            found[(report["holdout_event"], report["config"]["seed"])] = report
+            name = report.get("holdout_event") or report.get("holdout_name")
+            found[(name, report["config"]["seed"])] = report
     return dict(sorted(found.items()))
+
+
+def select_loco_runs(modality: str = "s1", epochs: int = 30) -> dict[tuple[str, int], dict]:
+    """Leave-one-continent-out reports keyed by (held-out continent, seed); latest wins."""
+    found = {}
+    for path in sorted(runs_dir().glob("loco-*/report.json")):
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if report["modality"] == modality and report["config"]["epochs"] == epochs:
+            name = report.get("holdout_name") or report.get("holdout_continent") or report.get("holdout_event")
+            found[(name, report["config"]["seed"])] = report
+    return dict(sorted(found.items()))
+
+
+def select_climate_runs(modality: str = "s1", epochs: int = 30) -> dict[tuple[str, int], dict]:
+    """Leave-one-climate-out reports keyed by (held-out climate regime, seed); latest wins."""
+    found = {}
+    for path in sorted(runs_dir().glob("climate-*/report.json")):
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if report["modality"] == modality and report["config"]["epochs"] == epochs:
+            name = report.get("holdout_name") or report.get("holdout_climate") or report.get("holdout_event")
+            found[(name, report["config"]["seed"])] = report
+    return dict(sorted(found.items()))
+

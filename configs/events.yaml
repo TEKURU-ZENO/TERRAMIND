@@ -14,6 +14,16 @@ sen1floods11:
   in_distribution_events:
     [Ghana, India, Mekong, Nigeria, Pakistan, Paraguay, Somalia, Spain, Sri-Lanka, USA]
   held_out_events: [Bolivia]
+  continents:
+    Africa: [Ghana, Nigeria, Somalia]
+    Asia: [India, Mekong, Pakistan, Sri-Lanka]
+    Europe: [Spain]
+    North America: [USA]
+    South America: [Paraguay, Bolivia]
+  climates:
+    Arid: [Pakistan, Somalia]
+    Tropical: [Bolivia, Ghana, India, Mekong, Nigeria, Sri-Lanka]
+    Temperate: [Paraguay, Spain, USA]
   todo: >
     Add leave-one-event-out folds. A single 15-chip holdout is too small for
     confidence intervals; bootstrap at event level, not pixel level.

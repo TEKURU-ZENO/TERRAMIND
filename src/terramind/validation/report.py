@@ -65,6 +65,26 @@ def checks(r: dict) -> list[dict]:
         bool(r["e7"] and r["e8"]) and r["e7"]["simulated"] and r["e8"]["simulated"],
         "flag in both result files",
     )
+    loco = r.get("cross_continent", {})
+    clim = r.get("unseen_climate", {})
+    has_loco = bool(loco and any(b.get("continents") for b in loco.values()))
+    has_clim = bool(clim and any(b.get("climates") for b in clim.values()))
+    max_seeds = max((t.get("max_seeds_per_fold", 1) for t in r["transfer"].values()), default=1)
+    add(
+        "Cross-continent holdout evaluation (zero same-continent leakage)",
+        has_loco,
+        ", ".join(f"{M[m]} {len(b.get('continents', {}))} continents" for m, b in loco.items()) if has_loco else "not evaluated",
+    )
+    add(
+        "Unseen-climate regime evaluation",
+        has_clim,
+        ", ".join(f"{M[m]} {len(b.get('climates', {}))} climates" for m, b in clim.items()) if has_clim else "not evaluated",
+    )
+    add(
+        "Multi-seed transfer folds",
+        max_seeds > 1,
+        f"up to {max_seeds} seeds per fold" if max_seeds > 1 else "single seed (seed 0) per fold",
+    )
     return out
 
 
@@ -141,18 +161,56 @@ def markdown(r: dict, claims: list[dict], protocol: list[dict]) -> str:
                 f"{_f(s['ece_scaled'])} | {s['error_full']:.1%} / {s['error_90']:.1%} |"
             )
 
+    max_seeds = max((t.get("max_seeds_per_fold", 1) for t in r["transfer"].values()), default=1)
+    seed_hdr = f"({max_seeds} seeds per fold)" if max_seeds > 1 else "(one seed per fold)"
     lines += [
         "",
-        "## Transfer: leave one event out (one seed per fold)",
+        f"## Transfer: leave one event out {seed_hdr}",
         "",
-        "| Input | Mean IoU drop when unseen | Worst drop | Events that got worse |",
-        "|---|---|---|---|",
+        "| Input | Mean IoU drop when unseen | Worst drop | Events that got worse | Max seeds |",
+        "|---|---|---|---|---|",
     ]
     for m, t in r["transfer"].items():
         lines.append(
             f"| {M[m]} | {t['mean_drop']:+.3f} | {t['worst_drop']:+.3f} | "
-            f"{t['worse_count']} of {t['compared_events']} |"
+            f"{t['worse_count']} of {t['compared_events']} | {t.get('max_seeds_per_fold', 1)} |"
         )
+
+    if r.get("cross_continent") and any(r["cross_continent"].values()):
+        lines += [
+            "",
+            "## Transfer: cross-continent (leave-one-continent-out, zero same-continent leakage)",
+            "",
+            "| Modality | Continent | Events | Seen IoU | Unseen IoU | Drop | Seeds |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for m, cont_block in r["cross_continent"].items():
+            for c_name, c_row in cont_block.get("continents", {}).items():
+                ev_str = ", ".join(c_row["events"])
+                seen_str = _f(c_row["seen_mean"])
+                unseen_str = _f(c_row["unseen_mean"])
+                drop_str = f"{c_row['drop']:+.3f}" if c_row["drop"] is not None else "-"
+                lines.append(
+                    f"| {M[m]} | {c_name} | {ev_str} | {seen_str} | {unseen_str} | {drop_str} | {c_row['seeds']} |"
+                )
+
+    if r.get("unseen_climate") and any(r["unseen_climate"].values()):
+        lines += [
+            "",
+            "## Transfer: unseen-climate regimes (leave-one-climate-out)",
+            "",
+            "| Modality | Climate Regime | Events | Seen IoU | Unseen IoU | Drop | Seeds |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for m, clim_block in r["unseen_climate"].items():
+            for c_name, c_row in clim_block.get("climates", {}).items():
+                ev_str = ", ".join(c_row["events"])
+                seen_str = _f(c_row["seen_mean"])
+                unseen_str = _f(c_row["unseen_mean"])
+                drop_str = f"{c_row['drop']:+.3f}" if c_row["drop"] is not None else "-"
+                lines.append(
+                    f"| {M[m]} | {c_name} | {ev_str} | {seen_str} | {unseen_str} | {drop_str} | {c_row['seeds']} |"
+                )
 
     if r["retrieval"]:
         lines += [

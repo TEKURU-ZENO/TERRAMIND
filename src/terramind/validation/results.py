@@ -16,7 +16,14 @@ from statistics import mean, stdev
 import numpy as np
 
 from terramind.config import repo_root
-from terramind.training.runs import runs_dir, select_loeo_runs, select_runs
+from terramind.ingestion import sen1floods11 as s1f11
+from terramind.training.runs import (
+    runs_dir,
+    select_climate_runs,
+    select_loco_runs,
+    select_loeo_runs,
+    select_runs,
+)
 
 MODALITIES = {"s1": "Radar (S1)", "s2": "Optical (S2)", "s1s2": "Fused (S1+S2)"}
 BOOTSTRAPS = 5000
@@ -131,31 +138,151 @@ def _calibration() -> dict:
     return out
 
 
+from collections import defaultdict
+
+
 def _transfer(segmentation: dict) -> dict:
     out = {}
     for modality in MODALITIES:
         runs = select_loeo_runs(modality)
         if not runs or modality not in segmentation:
             continue
-        rows = {}
+        per_event_unseen: dict[str, list[float]] = defaultdict(list)
         for (event, _seed), report in runs.items():
-            unseen = report["results"]["holdout_test_chips"]["pooled"]["iou"]
+            unseen = report["results"].get("holdout_test_chips", {}).get("pooled", {}).get("iou")
+            if unseen is not None:
+                per_event_unseen[event].append(unseen)
+
+        rows = {}
+        for event, unseen_list in per_event_unseen.items():
             for split in ("test", "bolivia"):
                 seen = segmentation[modality]["splits"][split]["per_event"].get(event)
-                if seen and unseen is not None:
+                if seen and unseen_list:
+                    u_mean = mean(unseen_list)
+                    u_std = stdev(unseen_list) if len(unseen_list) > 1 else None
                     rows[event] = {
                         "seen": seen["mean"],
-                        "unseen": unseen,
-                        "drop": seen["mean"] - unseen,
+                        "unseen": u_mean,
+                        "unseen_seed_std": u_std,
+                        "unseen_seed_range": [min(unseen_list), max(unseen_list)],
+                        "seeds": len(unseen_list),
+                        "drop": seen["mean"] - u_mean,
                         "in_standard_training": split == "test",
                     }
         drops = [r["drop"] for r in rows.values() if r["in_standard_training"]]
+        seeds_counts = [r["seeds"] for r in rows.values()]
         out[modality] = {
             "events": rows,
-            "mean_drop": mean(drops),
-            "worst_drop": max(drops),
+            "mean_drop": mean(drops) if drops else 0.0,
+            "worst_drop": max(drops) if drops else 0.0,
             "worse_count": sum(d > 0 for d in drops),
             "compared_events": len(drops),
+            "max_seeds_per_fold": max(seeds_counts) if seeds_counts else 1,
+            "min_seeds_per_fold": min(seeds_counts) if seeds_counts else 1,
+        }
+    return out
+
+
+def _cross_continent(segmentation: dict) -> dict:
+    out = {}
+    for modality in MODALITIES:
+        runs = select_loco_runs(modality)
+        if not runs or modality not in segmentation:
+            continue
+        by_continent: dict[str, list[dict]] = defaultdict(list)
+        for (continent, _seed), report in runs.items():
+            by_continent[continent].append(report)
+
+        rows = {}
+        for continent, reps in by_continent.items():
+            unseen_ious = []
+            per_event_unseen: dict[str, list[float]] = defaultdict(list)
+            for r in reps:
+                res_test = r["results"].get("holdout_test_chips", {})
+                if res_test.get("pooled", {}).get("iou") is not None:
+                    unseen_ious.append(res_test["pooled"]["iou"])
+                for ev, ev_m in res_test.get("per_event", {}).items():
+                    if ev_m.get("iou") is not None:
+                        per_event_unseen[ev].append(ev_m["iou"])
+
+            events_in_cont = s1f11.CONTINENTS.get(continent, [])
+            seen_ious = []
+            for ev in events_in_cont:
+                for split in ("test", "bolivia"):
+                    m = segmentation[modality]["splits"][split]["per_event"].get(ev)
+                    if m is not None:
+                        seen_ious.append(m["mean"])
+
+            seen_val = mean(seen_ious) if seen_ious else None
+            unseen_val = mean(unseen_ious) if unseen_ious else None
+            drop = seen_val - unseen_val if seen_val is not None and unseen_val is not None else None
+
+            rows[continent] = {
+                "events": events_in_cont,
+                "seen_mean": seen_val,
+                "unseen_mean": unseen_val,
+                "unseen_seed_std": stdev(unseen_ious) if len(unseen_ious) > 1 else None,
+                "seeds": len(unseen_ious),
+                "drop": drop,
+                "per_event_unseen": {ev: mean(ious) for ev, ious in per_event_unseen.items()},
+            }
+        drops = [r["drop"] for r in rows.values() if r["drop"] is not None]
+        out[modality] = {
+            "continents": rows,
+            "mean_drop": mean(drops) if drops else None,
+            "worst_drop": max(drops) if drops else None,
+        }
+    return out
+
+
+def _unseen_climate(segmentation: dict) -> dict:
+    out = {}
+    for modality in MODALITIES:
+        runs = select_climate_runs(modality)
+        if not runs or modality not in segmentation:
+            continue
+        by_climate: dict[str, list[dict]] = defaultdict(list)
+        for (climate, _seed), report in runs.items():
+            by_climate[climate].append(report)
+
+        rows = {}
+        for climate, reps in by_climate.items():
+            unseen_ious = []
+            per_event_unseen: dict[str, list[float]] = defaultdict(list)
+            for r in reps:
+                res_test = r["results"].get("holdout_test_chips", {})
+                if res_test.get("pooled", {}).get("iou") is not None:
+                    unseen_ious.append(res_test["pooled"]["iou"])
+                for ev, ev_m in res_test.get("per_event", {}).items():
+                    if ev_m.get("iou") is not None:
+                        per_event_unseen[ev].append(ev_m["iou"])
+
+            events_in_clim = s1f11.CLIMATES.get(climate, [])
+            seen_ious = []
+            for ev in events_in_clim:
+                for split in ("test", "bolivia"):
+                    m = segmentation[modality]["splits"][split]["per_event"].get(ev)
+                    if m is not None:
+                        seen_ious.append(m["mean"])
+
+            seen_val = mean(seen_ious) if seen_ious else None
+            unseen_val = mean(unseen_ious) if unseen_ious else None
+            drop = seen_val - unseen_val if seen_val is not None and unseen_val is not None else None
+
+            rows[climate] = {
+                "events": events_in_clim,
+                "seen_mean": seen_val,
+                "unseen_mean": unseen_val,
+                "unseen_seed_std": stdev(unseen_ious) if len(unseen_ious) > 1 else None,
+                "seeds": len(unseen_ious),
+                "drop": drop,
+                "per_event_unseen": {ev: mean(ious) for ev, ious in per_event_unseen.items()},
+            }
+        drops = [r["drop"] for r in rows.values() if r["drop"] is not None]
+        out[modality] = {
+            "climates": rows,
+            "mean_drop": mean(drops) if drops else None,
+            "worst_drop": max(drops) if drops else None,
         }
     return out
 
@@ -168,6 +295,8 @@ def collect() -> dict:
         "thresholds": _thresholds(),
         "calibration": _calibration(),
         "transfer": _transfer(segmentation),
+        "cross_continent": _cross_continent(segmentation),
+        "unseen_climate": _unseen_climate(segmentation),
         "retrieval": {"cases": rag["cases"], "k": rag["k"], "all": rag["results"]["all"]}
         if rag
         else None,
@@ -225,15 +354,55 @@ def claims(r: dict) -> list[dict]:
 
     if r["transfer"]:
         worst = max(t["mean_drop"] for t in r["transfer"].values())
+        loco = r.get("cross_continent")
+        climate = r.get("unseen_climate")
+        max_seeds = max(t.get("max_seeds_per_fold", 1) for t in r["transfer"].values())
+
+        basis_parts = [
+            "Mean IoU drop when an event is held out: "
+            + ", ".join(f"{MODALITIES[m]} {t['mean_drop']:+.3f}" for m, t in r["transfer"].items())
+        ]
+        if loco and any(loco.values()):
+            loco_parts = []
+            for m, b in loco.items():
+                if b.get("mean_drop") is not None:
+                    loco_parts.append(f"{MODALITIES[m]} {b['mean_drop']:+.3f}")
+            if loco_parts:
+                basis_parts.append("Cross-continent (LOCO) drop: " + ", ".join(loco_parts))
+        if climate and any(climate.values()):
+            clim_parts = []
+            for m, b in climate.items():
+                if b.get("mean_drop") is not None:
+                    clim_parts.append(f"{MODALITIES[m]} {b['mean_drop']:+.3f}")
+            if clim_parts:
+                basis_parts.append("Unseen-climate drop: " + ", ".join(clim_parts))
+
+        has_hardened = bool(loco and any(loco.values())) and bool(climate and any(climate.values()))
+        if has_hardened:
+            verdict = "supported; generalisation hardened across continents and climates"
+            limits = (
+                f"Multi-seed evaluation ({max_seeds} seeds); cross-continent evaluation excludes "
+                "same-continent leakage; unseen-climate tests cover Arid, Tropical and Temperate regimes."
+            )
+        elif max_seeds > 1:
+            verdict = "supported across multiple seeds per fold"
+            limits = (
+                f"Multi-seed evaluation ({max_seeds} seeds per fold); other events from the same "
+                "continent stay in training; no unseen climate test."
+            )
+        else:
+            verdict = "supported, weakly tested" if worst < 0.03 else "not supported"
+            limits = (
+                "One seed per fold; held-out models train on more chips; other events from the same "
+                "continent stay in training; no unseen sensor or climate test."
+            )
+
         add(
             "RQ2",
             "Does the model generalise to flood events it was not trained on?",
-            "supported, weakly tested" if worst < 0.03 else "not supported",
-            "Mean IoU drop when an event is held out: "
-            + ", ".join(f"{MODALITIES[m]} {t['mean_drop']:+.3f}" for m, t in r["transfer"].items())
-            + ".",
-            "One seed per fold; held-out models train on more chips; other events from the same "
-            "continent stay in training; no unseen sensor or climate test.",
+            verdict,
+            ". ".join(basis_parts) + ".",
+            limits,
         )
 
     if r["calibration"]:

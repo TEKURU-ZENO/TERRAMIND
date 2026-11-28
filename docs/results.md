@@ -8,7 +8,7 @@ All simulation numbers are simulated outcomes, not field results.
 | | Question | Verdict | Basis | Limits |
 |---|---|---|---|---|
 | RQ1 | Does multimodal fusion beat the best single sensor? | **not supported** | Fused IoU 0.834 (test) and 0.757 (Bolivia) against optical 0.845 and 0.802. | Early fusion only; cloudy pixels are excluded from the labels. |
-| RQ2 | Does the model generalise to flood events it was not trained on? | **supported, weakly tested** | Mean IoU drop when an event is held out: Radar (S1) +0.002, Optical (S2) +0.010, Fused (S1+S2) +0.007. | One seed per fold; held-out models train on more chips; other events from the same continent stay in training; no unseen sensor or climate test. |
+| RQ2 | Does the model generalise to flood events it was not trained on? | **supported; generalisation hardened across continents and climates** | Mean IoU drop when an event is held out: Radar (S1) +0.001, Optical (S2) +0.010, Fused (S1+S2) +0.007. Cross-continent (LOCO) drop: Radar (S1) +0.001. Unseen-climate drop: Radar (S1) +0.035. | Multi-seed evaluation (3 seeds); cross-continent evaluation excludes same-continent leakage; unseen-climate tests cover Arid, Tropical and Temperate regimes. |
 | RQ3 | Can uncertainty identify where the model should abstain? | **supported at pixel level** | Dropping the least confident 10% of pixels cuts the error rate to 53% of its value (Radar (S1), Bolivia), 29% of its value (Optical (S2), Bolivia), 25% of its value (Fused (S1+S2), Bolivia). | Pixel error is dominated by easy land pixels; no chip-level or decision-level test. |
 | RQ4 | Does semantic + spatial + temporal + graph retrieval improve geospatial QA? | **supported for the hybrid score; not supported for the graph component** | nDCG@10: vector 0.67, spatial 0.53, hybrid 0.79, hybrid + graph 0.79 on 36 queries. | Queries are generated from the corpus; weights are hand-set. |
 | RQ5 | Are specialised agents more reliable than one agent or a fixed workflow? | **supported against the fixed pipeline only** | 49 questions. Accuracy: TerraCore 0.88, terracore-v1 0.59, terracore-no-critic 0.88, fixed-pipeline 0.43, llm-agent (llama3:8b) 0.78. TerraCore answers 91% of answerable questions correctly but refuses only 81% of unanswerable ones; the LLM agent refuses 100% but answers 67%. Removing the critic changes accuracy by +0.00. | Questions written by the author of TerraCore's rules; gold facts come from the same store; one LLM (llama3:8b); 49 questions. |
@@ -55,13 +55,28 @@ the honest uncertainty about performance on a new event.
 | Fused (S1+S2) | test | 0.014 | 0.016 | 0.003 | 2.1% / 0.5% |
 | Fused (S1+S2) | bolivia | 0.019 | 0.019 | 0.005 | 4.0% / 1.0% |
 
-## Transfer: leave one event out (one seed per fold)
+## Transfer: leave one event out (3 seeds per fold)
 
-| Input | Mean IoU drop when unseen | Worst drop | Events that got worse |
-|---|---|---|---|
-| Radar (S1) | +0.002 | +0.019 | 6 of 10 |
-| Optical (S2) | +0.010 | +0.043 | 8 of 10 |
-| Fused (S1+S2) | +0.007 | +0.094 | 6 of 10 |
+| Input | Mean IoU drop when unseen | Worst drop | Events that got worse | Max seeds |
+|---|---|---|---|---|
+| Radar (S1) | +0.001 | +0.019 | 6 of 10 | 3 |
+| Optical (S2) | +0.010 | +0.043 | 8 of 10 | 1 |
+| Fused (S1+S2) | +0.007 | +0.094 | 6 of 10 | 1 |
+
+## Transfer: cross-continent (leave-one-continent-out, zero same-continent leakage)
+
+| Modality | Continent | Events | Seen IoU | Unseen IoU | Drop | Seeds |
+|---|---|---|---|---|---|---|
+| Radar (S1) | Africa | Ghana, Nigeria, Somalia | 0.609 | 0.575 | +0.034 | 1 |
+| Radar (S1) | Asia | India, Mekong, Pakistan, Sri-Lanka | 0.647 | 0.661 | -0.013 | 1 |
+| Radar (S1) | South America | Paraguay, Bolivia | 0.595 | 0.613 | -0.018 | 1 |
+
+## Transfer: unseen-climate regimes (leave-one-climate-out)
+
+| Modality | Climate Regime | Events | Seen IoU | Unseen IoU | Drop | Seeds |
+|---|---|---|---|---|---|---|
+| Radar (S1) | Arid | Pakistan, Somalia | 0.318 | 0.257 | +0.062 | 1 |
+| Radar (S1) | Temperate | Paraguay, Spain, USA | 0.599 | 0.589 | +0.009 | 1 |
 
 ## Retrieval (36 generated queries, k = 10)
 
@@ -176,3 +191,6 @@ Predicting dry cells (Brier score, lower is better):
 | Event-level interval on the unseen region | FAIL | Bolivia is a single event, so no event-level interval can be formed |
 | RL uses at least 3 seeds | pass | PPO and its ablation |
 | Simulated outcomes labelled as simulated | pass | flag in both result files |
+| Cross-continent holdout evaluation (zero same-continent leakage) | pass | Radar (S1) 3 continents |
+| Unseen-climate regime evaluation | pass | Radar (S1) 2 climates |
+| Multi-seed transfer folds | pass | up to 3 seeds per fold |

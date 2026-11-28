@@ -33,6 +33,39 @@ def event_of(filename: str) -> str:
     return filename.split("_", 1)[0]
 
 
+CONTINENTS: dict[str, list[str]] = {
+    "Africa": ["Ghana", "Nigeria", "Somalia"],
+    "Asia": ["India", "Mekong", "Pakistan", "Sri-Lanka"],
+    "Europe": ["Spain"],
+    "North America": ["USA"],
+    "South America": ["Paraguay", "Bolivia"],
+}
+
+CLIMATES: dict[str, list[str]] = {
+    "Arid": ["Pakistan", "Somalia"],
+    "Tropical": ["Bolivia", "Ghana", "India", "Mekong", "Nigeria", "Sri-Lanka"],
+    "Temperate": ["Paraguay", "Spain", "USA"],
+}
+
+EVENT_CONTINENTS: dict[str, str] = {
+    event: cont for cont, events in CONTINENTS.items() for event in events
+}
+
+EVENT_CLIMATES: dict[str, str] = {
+    event: clim for clim, events in CLIMATES.items() for event in events
+}
+
+
+def continent_of(event_name: str) -> str:
+    """Return continent for a flood event."""
+    return EVENT_CONTINENTS.get(event_name, "Unknown")
+
+
+def climate_of(event_name: str) -> str:
+    """Return Köppen climate regime for a flood event."""
+    return EVENT_CLIMATES.get(event_name, "Unknown")
+
+
 def _fetch(url: str, dest: Path, retries: int = 4) -> bool:
     """Download to dest unless it already exists. Returns True if downloaded."""
     if dest.exists() and dest.stat().st_size > 0:

@@ -78,13 +78,16 @@ def train_baseline(
     seed: int = 0,
     modality: str = "s1",
     holdout_event: str | None = None,
+    holdout_continent: str | None = None,
+    holdout_climate: str | None = None,
     modality_dropout: float = 0.0,
     arch: str = "unet",
 ) -> None:
     """Train a U-Net flood baseline (modality: s1, s2 or s1s2) and write report.json.
 
-    --holdout-event removes one flood event from training entirely
-    (leave-one-event-out) and scores the model on it.
+    --holdout-event removes one flood event from training entirely (leave-one-event-out).
+    --holdout-continent removes all events from a continent (cross-continent transfer).
+    --holdout-climate removes all events from a climate regime (unseen-climate transfer).
     """
     from terramind.training import train_baseline as tb
 
@@ -96,6 +99,8 @@ def train_baseline(
         seed=seed,
         modality=modality,
         holdout_event=holdout_event,
+        holdout_continent=holdout_continent,
+        holdout_climate=holdout_climate,
         modality_dropout=modality_dropout,
         arch=arch,
     )

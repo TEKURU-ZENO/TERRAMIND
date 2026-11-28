@@ -13,9 +13,15 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
-from statistics import mean
+from statistics import mean, stdev
 
-from terramind.training.runs import select_loeo_runs, select_runs
+from terramind.ingestion import sen1floods11 as s1f11
+from terramind.training.runs import (
+    select_climate_runs,
+    select_loco_runs,
+    select_loeo_runs,
+    select_runs,
+)
 
 
 def main() -> None:
@@ -38,23 +44,72 @@ def main() -> None:
                 unseen[event].append(r["holdout_test_chips"]["pooled"]["iou"])
             unseen_all[event].append(r["holdout_all"]["pooled"]["iou"])
 
-        print(f"\n== {modality}: {len(unseen)} of {len(seen)} events held out so far")
-        print(f"{'event':<12}{'seen':>8}{'unseen':>8}{'drop':>8}{'unseen, all chips':>20}")
+        print(f"\n== {modality}: {len(unseen)} of {len(seen)} events held out (LOEO)")
+        print(f"{'event':<12}{'seen':>8}{'unseen':>16}{'drop':>8}{'unseen, all chips':>20}")
         drops = []
         for event in sorted(seen):
             s = mean(seen[event])
             if event not in unseen:
-                print(f"{event:<12}{s:>8.3f}{'-':>8}{'-':>8}{'-':>20}")
+                print(f"{event:<12}{s:>8.3f}{'-':>16}{'-':>8}{'-':>20}")
                 continue
-            u = mean(unseen[event])
+            u_list = unseen[event]
+            u = mean(u_list)
+            u_str = f"{u:.3f}" if len(u_list) == 1 else f"{u:.3f}±{stdev(u_list):.3f}({len(u_list)}s)"
             if event != "Bolivia":
                 drops.append(s - u)
-            print(f"{event:<12}{s:>8.3f}{u:>8.3f}{s - u:>8.3f}{mean(unseen_all[event]):>20.3f}")
+            print(f"{event:<12}{s:>8.3f}{u_str:>16}{s - u:>8.3f}{mean(unseen_all[event]):>20.3f}")
         if drops:
             print(
                 f"mean drop over {len(drops)} events (excluding Bolivia): {mean(drops):.3f}; "
                 f"worst {max(drops):.3f}; events that got worse: {sum(d > 0 for d in drops)}"
             )
+
+        # Cross-continent summary
+        loco_runs = select_loco_runs(modality)
+        if loco_runs:
+            print(f"\n== {modality}: Cross-Continent Transfer (LOCO, zero same-continent leakage)")
+            print(f"{'continent':<16}{'events':<35}{'seen':>8}{'unseen':>16}{'drop':>8}")
+            by_cont = defaultdict(list)
+            for (cont, _), rep in loco_runs.items():
+                by_cont[cont].append(rep)
+            for cont, reps in sorted(by_cont.items()):
+                events = s1f11.CONTINENTS.get(cont, [])
+                ev_str = ", ".join(events)
+                seen_vals = [mean(seen[e]) for e in events if e in seen]
+                s = mean(seen_vals) if seen_vals else 0.0
+                u_vals = [
+                    r["results"]["holdout_test_chips"]["pooled"]["iou"]
+                    for r in reps
+                    if r["results"].get("holdout_test_chips", {}).get("pooled", {}).get("iou") is not None
+                ]
+                if u_vals:
+                    u = mean(u_vals)
+                    u_str = f"{u:.3f}" if len(u_vals) == 1 else f"{u:.3f}±{stdev(u_vals):.3f}"
+                    print(f"{cont:<16}{ev_str:<35}{s:>8.3f}{u_str:>16}{s - u:>8.3f}")
+
+        # Unseen-climate summary
+        clim_runs = select_climate_runs(modality)
+        if clim_runs:
+            print(f"\n== {modality}: Unseen-Climate Regime Transfer (LCO)")
+            print(f"{'climate':<16}{'events':<45}{'seen':>8}{'unseen':>16}{'drop':>8}")
+            by_clim = defaultdict(list)
+            for (clim, _), rep in clim_runs.items():
+                by_clim[clim].append(rep)
+            for clim, reps in sorted(by_clim.items()):
+                events = s1f11.CLIMATES.get(clim, [])
+                ev_str = ", ".join(events)
+                seen_vals = [mean(seen[e]) for e in events if e in seen]
+                s = mean(seen_vals) if seen_vals else 0.0
+                u_vals = [
+                    r["results"]["holdout_test_chips"]["pooled"]["iou"]
+                    for r in reps
+                    if r["results"].get("holdout_test_chips", {}).get("pooled", {}).get("iou") is not None
+                ]
+                if u_vals:
+                    u = mean(u_vals)
+                    u_str = f"{u:.3f}" if len(u_vals) == 1 else f"{u:.3f}±{stdev(u_vals):.3f}"
+                    print(f"{clim:<16}{ev_str:<45}{s:>8.3f}{u_str:>16}{s - u:>8.3f}")
+
 
 
 if __name__ == "__main__":

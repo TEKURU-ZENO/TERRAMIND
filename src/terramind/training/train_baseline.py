@@ -191,17 +191,20 @@ def run(
     device: str | None = None,
     modality: str = "s1",
     holdout_event: str | None = None,
+    holdout_continent: str | None = None,
+    holdout_climate: str | None = None,
     modality_dropout: float = 0.0,
     arch: str = "unet",
 ) -> Path:
     """Train one model and write report.json.
 
-    With `holdout_event`, every chip of that flood event is removed from
-    training and validation (leave-one-event-out). Training then uses the
-    train, test and Bolivia chips of the remaining events, checkpoints are
-    chosen on the remaining validation chips, and the held-out event is scored
-    twice: on all of its chips, and on only its official test-split chips so
-    the number is comparable with the standard run's per-event test score.
+    With `holdout_event`, `holdout_continent`, or `holdout_climate`, all chips
+    of the specified flood event(s) are removed from training and validation
+    (leave-one-event-out, leave-one-continent-out, or leave-one-climate-out).
+    Training then uses the train, test and Bolivia chips of the remaining events,
+    checkpoints are chosen on the remaining validation chips, and the held-out
+    event(s) are scored twice: on all of their chips, and on only their official
+    test-split chips so the number is comparable with the standard run's per-event test score.
     """
     if modality not in CHANNELS:
         raise ValueError(f"modality must be one of {sorted(CHANNELS)}")
@@ -214,26 +217,48 @@ def run(
     if not splits["train"]:
         raise RuntimeError("no training chips on disk; run `terramind s1f11-download` first")
 
-    if holdout_event:
+    held_out_events: set[str] = set()
+    holdout_type: str | None = None
+    holdout_name: str | None = None
+    if holdout_continent:
+        if holdout_continent not in s1f11.CONTINENTS:
+            raise ValueError(f"unknown continent '{holdout_continent}'; choose from {list(s1f11.CONTINENTS)}")
+        held_out_events = set(s1f11.CONTINENTS[holdout_continent])
+        holdout_type = "continent"
+        holdout_name = holdout_continent
+    elif holdout_climate:
+        if holdout_climate not in s1f11.CLIMATES:
+            raise ValueError(f"unknown climate '{holdout_climate}'; choose from {list(s1f11.CLIMATES)}")
+        held_out_events = set(s1f11.CLIMATES[holdout_climate])
+        holdout_type = "climate"
+        holdout_name = holdout_climate
+    elif holdout_event:
+        held_out_events = {holdout_event}
+        holdout_type = "event"
+        holdout_name = holdout_event
+
+    if held_out_events:
 
         def event(pair) -> str:
             return s1f11.event_of(pair[0].name)
 
         everything = [p for pairs in splits.values() for p in pairs]
-        if holdout_event not in {event(p) for p in everything}:
-            raise ValueError(f"unknown event '{holdout_event}'")
+        known_events = {event(p) for p in everything}
+        for e in held_out_events:
+            if e not in known_events:
+                raise ValueError(f"unknown event '{e}'")
         original = splits
         splits = {
             "train": [
                 p
                 for name in ("train", "test", "bolivia")
                 for p in original[name]
-                if event(p) != holdout_event
+                if event(p) not in held_out_events
             ],
-            "valid": [p for p in original["valid"] if event(p) != holdout_event],
-            "holdout_all": [p for p in everything if event(p) == holdout_event],
+            "valid": [p for p in original["valid"] if event(p) not in held_out_events],
+            "holdout_all": [p for p in everything if event(p) in held_out_events],
             "holdout_test_chips": [
-                p for p in original["test"] + original["bolivia"] if event(p) == holdout_event
+                p for p in original["test"] + original["bolivia"] if event(p) in held_out_events
             ],
         }
 
@@ -300,13 +325,23 @@ def run(
     if best_state is not None:
         model.load_state_dict(best_state)
 
+    prefix = (
+        f"loco-{holdout_name}-{modality}"
+        if holdout_type == "continent"
+        else (
+            f"climate-{holdout_name}-{modality}"
+            if holdout_type == "climate"
+            else (f"loeo-{holdout_event}-{modality}" if holdout_event else f"{arch}-{modality}")
+        )
+    )
+    seed_tag = f"-s{seed}" if seed != 0 else ""
     out_dir = (
         repo_root()
         / "experiments"
         / "baselines"
         / "runs"
         / datetime.now(UTC).strftime(
-            (f"loeo-{holdout_event}-{modality}" if holdout_event else f"{arch}-{modality}")
+            f"{prefix}{seed_tag}"
             + ("-md" if modality_dropout else "")
             + "-%Y%m%dT%H%M%SZ"
         )
@@ -321,6 +356,9 @@ def run(
         "variant": variant,
         "eval_common_mask": common,
         "holdout_event": holdout_event,
+        "holdout_type": holdout_type,
+        "holdout_name": holdout_name,
+        "holdout_events": sorted(held_out_events) if held_out_events else None,
         "dataset": "sen1floods11 hand-labelled",
         "git_commit": _git_commit(),
         "device": device,
@@ -351,4 +389,7 @@ def run(
             for hide in ("s2", "s1")
         }
     (out_dir / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    del model
+    if device == "cuda":
+        torch.cuda.empty_cache()
     return out_dir

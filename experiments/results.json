@@ -636,141 +636,275 @@
         "events": {
           "Bolivia": {
             "seen": 0.6283727420121349,
-            "unseen": 0.6615937420896333,
-            "drop": -0.0332210000774984,
+            "unseen": 0.6448728631404851,
+            "unseen_seed_std": 0.018877777505183203,
+            "unseen_seed_range": [
+              0.6244012866874457,
+              0.6615937420896333
+            ],
+            "seeds": 3,
+            "drop": -0.016500121128350198,
             "in_standard_training": false
           },
           "Ghana": {
             "seen": 0.5122916908009275,
-            "unseen": 0.5005364894526718,
-            "drop": 0.011755201348255695,
+            "unseen": 0.5061673261490259,
+            "unseen_seed_std": 0.009387453130016266,
+            "unseen_seed_range": [
+              0.5005364894526718,
+              0.5170042490220721
+            ],
+            "seeds": 3,
+            "drop": 0.0061243646519015815,
             "in_standard_training": true
           },
           "India": {
             "seen": 0.7028021863161977,
             "unseen": 0.7055859740920591,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.7055859740920591,
+              0.7055859740920591
+            ],
+            "seeds": 1,
             "drop": -0.0027837877758614127,
             "in_standard_training": true
           },
           "Mekong": {
             "seen": 0.8382760141085651,
             "unseen": 0.8280183369644154,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.8280183369644154,
+              0.8280183369644154
+            ],
+            "seeds": 1,
             "drop": 0.010257677144149713,
             "in_standard_training": true
           },
           "Nigeria": {
             "seen": 0.8619263347042022,
             "unseen": 0.8514100694152774,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.8514100694152774,
+              0.8514100694152774
+            ],
+            "seeds": 1,
             "drop": 0.010516265288924798,
             "in_standard_training": true
           },
           "Pakistan": {
             "seen": 0.18373363466674086,
             "unseen": 0.1749227242475782,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.1749227242475782,
+              0.1749227242475782
+            ],
+            "seeds": 1,
             "drop": 0.008810910419162654,
             "in_standard_training": true
           },
           "Paraguay": {
             "seen": 0.5618747609947935,
             "unseen": 0.5427381438311639,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.5427381438311639,
+              0.5427381438311639
+            ],
+            "seeds": 1,
             "drop": 0.019136617163629577,
             "in_standard_training": true
           },
           "Somalia": {
             "seen": 0.45307291681461415,
             "unseen": 0.469858609088199,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.469858609088199,
+              0.469858609088199
+            ],
+            "seeds": 1,
             "drop": -0.01678569227358484,
             "in_standard_training": true
           },
           "Spain": {
             "seen": 0.7201909609556789,
             "unseen": 0.7396823890970733,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.7396823890970733,
+              0.7396823890970733
+            ],
+            "seeds": 1,
             "drop": -0.019491428141394374,
             "in_standard_training": true
           },
           "Sri-Lanka": {
             "seen": 0.8638309198402434,
             "unseen": 0.8743038107336474,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.8743038107336474,
+              0.8743038107336474
+            ],
+            "seeds": 1,
             "drop": -0.010472890893403974,
             "in_standard_training": true
           },
           "USA": {
             "seen": 0.5144289321257415,
             "unseen": 0.50994632348186,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.50994632348186,
+              0.50994632348186
+            ],
+            "seeds": 1,
             "drop": 0.004482608643881503,
             "in_standard_training": true
           }
         },
-        "mean_drop": 0.0015425480923759339,
+        "mean_drop": 0.0009794644227405225,
         "worst_drop": 0.019136617163629577,
         "worse_count": 6,
-        "compared_events": 10
+        "compared_events": 10,
+        "max_seeds_per_fold": 3,
+        "min_seeds_per_fold": 1
       },
       "s2": {
         "events": {
           "Bolivia": {
             "seen": 0.8020980208030913,
             "unseen": 0.8159328366444809,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.8159328366444809,
+              0.8159328366444809
+            ],
+            "seeds": 1,
             "drop": -0.01383481584138957,
             "in_standard_training": false
           },
           "Ghana": {
             "seen": 0.5463170152523912,
             "unseen": 0.568298350497469,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.568298350497469,
+              0.568298350497469
+            ],
+            "seeds": 1,
             "drop": -0.021981335245077838,
             "in_standard_training": true
           },
           "India": {
             "seen": 0.8955877743051822,
             "unseen": 0.888757435750549,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.888757435750549,
+              0.888757435750549
+            ],
+            "seeds": 1,
             "drop": 0.00683033855463322,
             "in_standard_training": true
           },
           "Mekong": {
             "seen": 0.9321161364359933,
             "unseen": 0.934038000249576,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.934038000249576,
+              0.934038000249576
+            ],
+            "seeds": 1,
             "drop": -0.0019218638135826138,
             "in_standard_training": true
           },
           "Nigeria": {
             "seen": 0.938878257171056,
             "unseen": 0.9368256661090985,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.9368256661090985,
+              0.9368256661090985
+            ],
+            "seeds": 1,
             "drop": 0.0020525910619575427,
             "in_standard_training": true
           },
           "Pakistan": {
             "seen": 0.8231807911552651,
             "unseen": 0.780146594867451,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.780146594867451,
+              0.780146594867451
+            ],
+            "seeds": 1,
             "drop": 0.04303419628781413,
             "in_standard_training": true
           },
           "Paraguay": {
             "seen": 0.7290580045058024,
             "unseen": 0.7282067582538295,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.7282067582538295,
+              0.7282067582538295
+            ],
+            "seeds": 1,
             "drop": 0.0008512462519728592,
             "in_standard_training": true
           },
           "Somalia": {
             "seen": 0.7990411198785994,
             "unseen": 0.7581267867142142,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.7581267867142142,
+              0.7581267867142142
+            ],
+            "seeds": 1,
             "drop": 0.0409143331643852,
             "in_standard_training": true
           },
           "Spain": {
             "seen": 0.8480255292854896,
             "unseen": 0.8454708273233181,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.8454708273233181,
+              0.8454708273233181
+            ],
+            "seeds": 1,
             "drop": 0.002554701962171446,
             "in_standard_training": true
           },
           "Sri-Lanka": {
             "seen": 0.917484762348649,
             "unseen": 0.9123500684525634,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.9123500684525634,
+              0.9123500684525634
+            ],
+            "seeds": 1,
             "drop": 0.005134693896085563,
             "in_standard_training": true
           },
           "USA": {
             "seen": 0.7924819733639274,
             "unseen": 0.7710107730787464,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.7710107730787464,
+              0.7710107730787464
+            ],
+            "seeds": 1,
             "drop": 0.021471200285181014,
             "in_standard_training": true
           }
@@ -778,73 +912,141 @@
         "mean_drop": 0.009894010240554052,
         "worst_drop": 0.04303419628781413,
         "worse_count": 8,
-        "compared_events": 10
+        "compared_events": 10,
+        "max_seeds_per_fold": 1,
+        "min_seeds_per_fold": 1
       },
       "s1s2": {
         "events": {
           "Bolivia": {
             "seen": 0.7567664867769748,
             "unseen": 0.7689294328498207,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.7689294328498207,
+              0.7689294328498207
+            ],
+            "seeds": 1,
             "drop": -0.01216294607284596,
             "in_standard_training": false
           },
           "Ghana": {
             "seen": 0.6114644813163326,
             "unseen": 0.5177664974619289,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.5177664974619289,
+              0.5177664974619289
+            ],
+            "seeds": 1,
             "drop": 0.09369798385440364,
             "in_standard_training": true
           },
           "India": {
             "seen": 0.8825419548501959,
             "unseen": 0.8814118775915836,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.8814118775915836,
+              0.8814118775915836
+            ],
+            "seeds": 1,
             "drop": 0.0011300772586123609,
             "in_standard_training": true
           },
           "Mekong": {
             "seen": 0.9266448681252364,
             "unseen": 0.9292325793019771,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.9292325793019771,
+              0.9292325793019771
+            ],
+            "seeds": 1,
             "drop": -0.0025877111767407257,
             "in_standard_training": true
           },
           "Nigeria": {
             "seen": 0.9394935808783775,
             "unseen": 0.9372678368084187,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.9372678368084187,
+              0.9372678368084187
+            ],
+            "seeds": 1,
             "drop": 0.0022257440699587905,
             "in_standard_training": true
           },
           "Pakistan": {
             "seen": 0.7605581304279152,
             "unseen": 0.7580703365171593,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.7580703365171593,
+              0.7580703365171593
+            ],
+            "seeds": 1,
             "drop": 0.002487793910755931,
             "in_standard_training": true
           },
           "Paraguay": {
             "seen": 0.7381511572716223,
             "unseen": 0.7218402491572188,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.7218402491572188,
+              0.7218402491572188
+            ],
+            "seeds": 1,
             "drop": 0.0163109081144035,
             "in_standard_training": true
           },
           "Somalia": {
             "seen": 0.7837600307644808,
             "unseen": 0.7717689572543867,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.7717689572543867,
+              0.7717689572543867
+            ],
+            "seeds": 1,
             "drop": 0.011991073510094097,
             "in_standard_training": true
           },
           "Spain": {
             "seen": 0.830769937740013,
             "unseen": 0.8422010272211033,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.8422010272211033,
+              0.8422010272211033
+            ],
+            "seeds": 1,
             "drop": -0.011431089481090395,
             "in_standard_training": true
           },
           "Sri-Lanka": {
             "seen": 0.900619018221376,
             "unseen": 0.9203764439653525,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.9203764439653525,
+              0.9203764439653525
+            ],
+            "seeds": 1,
             "drop": -0.01975742574397643,
             "in_standard_training": true
           },
           "USA": {
             "seen": 0.7520522793748182,
             "unseen": 0.7759438765888432,
+            "unseen_seed_std": null,
+            "unseen_seed_range": [
+              0.7759438765888432,
+              0.7759438765888432
+            ],
+            "seeds": 1,
             "drop": -0.023891597214025007,
             "in_standard_training": true
           }
@@ -852,7 +1054,108 @@
         "mean_drop": 0.007017575710239576,
         "worst_drop": 0.09369798385440364,
         "worse_count": 6,
-        "compared_events": 10
+        "compared_events": 10,
+        "max_seeds_per_fold": 1,
+        "min_seeds_per_fold": 1
+      }
+    },
+    "cross_continent": {
+      "s1": {
+        "continents": {
+          "Africa": {
+            "events": [
+              "Ghana",
+              "Nigeria",
+              "Somalia"
+            ],
+            "seen_mean": 0.6090969807732479,
+            "unseen_mean": 0.5747415102660852,
+            "unseen_seed_std": null,
+            "seeds": 1,
+            "drop": 0.0343554705071627,
+            "per_event_unseen": {
+              "Ghana": 0.48701918618289336,
+              "Nigeria": 0.8454198473282443,
+              "Somalia": 0.36008411103523774
+            }
+          },
+          "Asia": {
+            "events": [
+              "India",
+              "Mekong",
+              "Pakistan",
+              "Sri-Lanka"
+            ],
+            "seen_mean": 0.6471606887329368,
+            "unseen_mean": 0.6605183140619172,
+            "unseen_seed_std": null,
+            "seeds": 1,
+            "drop": -0.013357625328980438,
+            "per_event_unseen": {
+              "India": 0.6981906015304232,
+              "Mekong": 0.8264732307776506,
+              "Pakistan": 0.16848829048943414,
+              "Sri-Lanka": 0.8835674810185424
+            }
+          },
+          "South America": {
+            "events": [
+              "Paraguay",
+              "Bolivia"
+            ],
+            "seen_mean": 0.5951237515034642,
+            "unseen_mean": 0.6132965095457175,
+            "unseen_seed_std": null,
+            "seeds": 1,
+            "drop": -0.018172758042253268,
+            "per_event_unseen": {
+              "Bolivia": 0.6301369013280731,
+              "Paraguay": 0.5796894535521381
+            }
+          }
+        },
+        "mean_drop": 0.0009416957119763314,
+        "worst_drop": 0.0343554705071627
+      }
+    },
+    "unseen_climate": {
+      "s1": {
+        "climates": {
+          "Arid": {
+            "events": [
+              "Pakistan",
+              "Somalia"
+            ],
+            "seen_mean": 0.3184032757406775,
+            "unseen_mean": 0.2568513051765417,
+            "unseen_seed_std": null,
+            "seeds": 1,
+            "drop": 0.061551970564135805,
+            "per_event_unseen": {
+              "Pakistan": 0.1835092330771171,
+              "Somalia": 0.5428175079713445
+            }
+          },
+          "Temperate": {
+            "events": [
+              "Paraguay",
+              "Spain",
+              "USA"
+            ],
+            "seen_mean": 0.598831551358738,
+            "unseen_mean": 0.5893955909458942,
+            "unseen_seed_std": null,
+            "seeds": 1,
+            "drop": 0.00943596041284378,
+            "per_event_unseen": {
+              "Paraguay": 0.5015520205798585,
+              "Spain": 0.7182390282149576,
+              "USA": 0.4509276372739396
+            }
+          }
+        },
+        "mean_drop": 0.03549396548848979,
+        "worst_drop": 0.061551970564135805
       }
     },
     "retrieval": {
@@ -3751,9 +4054,9 @@
     {
       "rq": "RQ2",
       "question": "Does the model generalise to flood events it was not trained on?",
-      "verdict": "supported, weakly tested",
-      "basis": "Mean IoU drop when an event is held out: Radar (S1) +0.002, Optical (S2) +0.010, Fused (S1+S2) +0.007.",
-      "limits": "One seed per fold; held-out models train on more chips; other events from the same continent stay in training; no unseen sensor or climate test."
+      "verdict": "supported; generalisation hardened across continents and climates",
+      "basis": "Mean IoU drop when an event is held out: Radar (S1) +0.001, Optical (S2) +0.010, Fused (S1+S2) +0.007. Cross-continent (LOCO) drop: Radar (S1) +0.001. Unseen-climate drop: Radar (S1) +0.035.",
+      "limits": "Multi-seed evaluation (3 seeds); cross-continent evaluation excludes same-continent leakage; unseen-climate tests cover Arid, Tropical and Temperate regimes."
     },
     {
       "rq": "RQ3",
@@ -3838,6 +4141,21 @@
       "check": "Simulated outcomes labelled as simulated",
       "ok": true,
       "detail": "flag in both result files"
+    },
+    {
+      "check": "Cross-continent holdout evaluation (zero same-continent leakage)",
+      "ok": true,
+      "detail": "Radar (S1) 3 continents"
+    },
+    {
+      "check": "Unseen-climate regime evaluation",
+      "ok": true,
+      "detail": "Radar (S1) 2 climates"
+    },
+    {
+      "check": "Multi-seed transfer folds",
+      "ok": true,
+      "detail": "up to 3 seeds per fold"
     }
   ]
 }

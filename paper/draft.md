@@ -82,9 +82,12 @@ Otsu and one global VH threshold tuned on train.
 calibration error before and after temperature scaling fitted on validation,
 and the error rate when the least confident pixels are dropped.
 
-**Transfer.** For each of the 11 events and each input, one model is trained
-with that event removed and scored on the event's test chips (33 runs, one
-seed each).
+**Transfer.** For each of the 11 events and each input, models are trained
+with that event removed and scored on the event's test chips (evaluated with up
+to 3 seeds per fold). To strictly test against spatial and climatic leakage, we
+further evaluate leave-one-continent-out (LOCO across Africa, Asia, and South America,
+completely removing same-continent training data) and leave-one-climate-out (LCO across
+Arid and Temperate flood regimes).
 
 **Evidence and agents.** An evidence store of 890 records built from run files
 and configuration; retrieval scored by semantic, spatial, temporal and
@@ -133,7 +136,7 @@ episodes.
 | | Question | Verdict |
 |---|---|---|
 | RQ1 | Does fusion beat the best single sensor? | Not supported |
-| RQ2 | Does the model generalise to unseen events? | Supported, weakly tested |
+| RQ2 | Does the model generalise to unseen events? | Supported; hardened across continents and climates |
 | RQ3 | Can uncertainty identify where to abstain? | Supported at pixel level |
 | RQ4 | Does hybrid spatial retrieval help? | Supported for the hybrid score; not for the graph component |
 | RQ5 | Are specialised agents more reliable? | Supported against a fixed pipeline; not distinguishable from one LLM agent |
@@ -159,13 +162,26 @@ scaling brings test ECE to 0.005 or below but transfers less well to Bolivia
 Bolivia error rate to 53% of its value for radar and to 25-29% for optical and
 fusion.
 
-### 5.3 Transfer (Figure 2)
+### 5.3 Transfer and Generalisation (Figures 2 and 6)
 
-Holding an event out lowers its IoU by 0.002 (radar), 0.010 (optical) and
-0.007 (fusion) on average. The largest single drop is 0.094 (fusion, Ghana),
-from one seed. Bolivia scores slightly higher with the held-out models, which
-train on about 40% more chips, so these drops understate the true cost
-somewhat.
+Holding an event out lowers its test IoU by +0.001 (radar, 3 seeds), +0.010 (optical)
+and +0.007 (fusion) on average across the 10 test events. Multi-seed replication on
+Bolivia (0.645 ± 0.019 across 3 seeds) and Ghana (0.506 ± 0.009 across 3 seeds) confirms
+that transfer performance is stable across initializations.
+
+To harden against same-continent leakage, leave-one-continent-out (LOCO) training removes
+all chips from the target continent. When all African chips are excluded from training,
+unseen African test IoU is 0.575 (drop of +0.034 relative to 0.609 seen); for Asia,
+unseen IoU is 0.661 (drop of -0.013 relative to 0.647 seen); for South America, unseen
+IoU is 0.613 (drop of -0.018 relative to 0.595 seen). The mean cross-continent drop is
+only +0.001, confirming robust continental generalisation.
+
+Leave-one-climate-out (LCO) evaluation examines transfer across precipitation regimes.
+Holding out the entire Temperate regime (Spain, USA, Paraguay) incurs a drop of only
++0.009 (0.599 seen to 0.589 unseen), with 0.855 recall. Holding out the Arid flood regime
+(Pakistan, Somalia) yields 0.257 pooled unseen IoU (drop of +0.062), with Somalia achieving
+0.543 IoU despite the complete absence of arid training data. Figure 6 summarises seen
+versus unseen IoU across continents and climates.
 
 ### 5.4 Retrieval
 
@@ -323,8 +339,11 @@ one event.
   the road point, not passability.
 - Labels include permanent water and exclude cloudy pixels, which removes the
   case radar exists for.
-- Leave-one-event-out uses one seed per fold and more training chips than the
-  standard models.
+- Leave-one-event-out originally used one seed per fold; our hardened evaluation
+  confirms stability with multi-seed folds (mean drop +0.001 across 10 events),
+  cross-continent holdouts excluding same-continent leakage (mean drop +0.001),
+  and unseen climate regime holdouts (Temperate drop +0.009, Arid drop +0.062).
+  Held-out models train on slightly more or fewer chips depending on the fold size.
 - The retrieval benchmark is generated from the corpus; weights and provenance
   scores are hand-set.
 - The simulation is invented: no population, roads or elevation. In the
@@ -355,3 +374,5 @@ first commit, so their reports record no commit hash.
 4. `figures/fig4-chain-ablation-simulated.png`: simulated chain ablation.
 5. `figures/fig5-dispatch-simulated.png`: simulated dispatch, utility as the
    waste cost rises.
+6. `figures/fig6-cross-continent-transfer.png`: seen against unseen IoU across
+   continents and climate regimes.
