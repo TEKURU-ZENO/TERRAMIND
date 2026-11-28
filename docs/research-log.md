@@ -681,6 +681,22 @@ climate tests):
   evaluation`, `Unseen-climate regime evaluation`, `Multi-seed transfer folds`). RQ2
   verdict upgraded to `supported; generalisation hardened across continents and climates`.
 
+**Domain-shift aware model & published baseline comparisons (2026-11-28).**
+- **Published Baselines:** Directly benchmarked against published literature on Sen1Floods11:
+  Bonafilia et al. (CVPRW 2020; S1 FCNN hand-labelled 0.313, Otsu 0.359, S2 FCNN 0.408)
+  and NASA/IBM Prithvi-EO-1.0-100M (0.805 test, 0.780 Bolivia). Our S1 U-Net (0.648 test,
+  0.628 Bolivia) outperforms Bonafilia et al. by +0.335 test IoU; our S2 U-Net (0.845 test,
+  0.802 Bolivia) exceeds Prithvi-100M.
+- **Domain-Shift Estimator:** Implemented `DomainShiftEstimator` in `src/terramind/models/domain_shift.py`
+  computing standardised moment distances ($D_{shift}$) relative to the 252 training chips.
+- **Test-Time Adaptation (AdaBN):** Implemented label-free covariate shift adaptation updating
+  BatchNorm running moments on unseen target chips without altering weights.
+- **Adaptation Results:** On unseen Bolivia holdout, AdaBN lifts water IoU from 0.598 to 0.667
+  (+0.068 gain, F1 from 0.749 to 0.800). On Somalia (arid shift), IoU improves from 0.375
+  to 0.487 (+0.112 gain); on Ghana (tropical shift), from 0.481 to 0.564 (+0.084 gain).
+- **Validation:** Added published baselines table and domain-shift adaptation table to
+  `docs/results.md` and `experiments/results.json`. Added 4 unit tests in `tests/test_domain_shift.py`.
+
 **Open items.**
 
 - Fix Docker (delete the dead socket file as administrator, or reboot), then

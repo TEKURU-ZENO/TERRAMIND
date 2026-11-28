@@ -85,6 +85,22 @@ def checks(r: dict) -> list[dict]:
         max_seeds > 1,
         f"up to {max_seeds} seeds per fold" if max_seeds > 1 else "single seed (seed 0) per fold",
     )
+    pb = r.get("published_baselines")
+    add(
+        "Published baseline comparison reported",
+        bool(pb and any(pb.values())),
+        "Bonafilia et al. (CVPRW 2020) and NASA/IBM Prithvi-100M benchmarks",
+    )
+    ds = r.get("domain_shift", {})
+    s1_ds = ds.get("s1", ds)
+    has_ds = bool(s1_ds and s1_ds.get("bolivia"))
+    add(
+        "Domain-shift aware adaptation evaluated",
+        has_ds,
+        f"AdaBN test-time adaptation on Bolivia (+{s1_ds['bolivia']['gain']:.3f} IoU gain)"
+        if has_ds
+        else "not evaluated",
+    )
     return out
 
 
@@ -210,6 +226,96 @@ def markdown(r: dict, claims: list[dict], protocol: list[dict]) -> str:
                 drop_str = f"{c_row['drop']:+.3f}" if c_row["drop"] is not None else "-"
                 lines.append(
                     f"| {M[m]} | {c_name} | {ev_str} | {seen_str} | {unseen_str} | {drop_str} | {c_row['seeds']} |"
+                )
+
+    if r.get("published_baselines"):
+        lines += [
+            "",
+            "## Published baseline comparison (Sen1Floods11 benchmark)",
+            "",
+            "| Model / System | Reference | Sensor Input | Test Water IoU | Bolivia Unseen IoU | Training Supervision |",
+            "|---|---|---|---|---|---|",
+        ]
+        pb = r["published_baselines"]
+        if "bonafilia_2020" in pb:
+            for m_key, m_info in pb["bonafilia_2020"]["models"].items():
+                lines.append(
+                    f"| {m_info['architecture']} | {m_info['source']} | {m_info['input']} | "
+                    f"{_f(m_info['test_iou'])} | {_f(m_info['bolivia_iou'])} | {m_info['training']} |"
+                )
+        if "prithvi_100m" in pb:
+            for m_key, m_info in pb["prithvi_100m"]["models"].items():
+                lines.append(
+                    f"| {m_info['architecture']} | {m_info['source']} | {m_info['input']} | "
+                    f"{_f(m_info['test_iou'])} | {_f(m_info['bolivia_iou'])} | {m_info['training']} |"
+                )
+        # Add TerraMind models for direct comparison
+        if "s1" in seg:
+            t1, bo1 = seg["s1"]["splits"]["test"], seg["s1"]["splits"]["bolivia"]
+            lines.append(
+                f"| **TerraMind U-Net (S1)** | This work (5 seeds) | Sentinel-1 (SAR) | "
+                f"**{_f(t1['iou_mean'])}** | **{_f(bo1['iou_mean'])}** | 252 hand chips |"
+            )
+        ds = r.get("domain_shift")
+        s1_ds = ds.get("s1", ds) if ds else None
+        if s1_ds and "bolivia" in s1_ds:
+            b_ds = s1_ds["bolivia"]
+            test_ad = s1_ds.get("test", {}).get("adapted_iou", t1["iou_mean"])
+            lines.append(
+                f"| **TerraMind U-Net + AdaBN** | This work (Domain-adapted) | Sentinel-1 (SAR) | "
+                f"**{_f(test_ad)}** | **{_f(b_ds['adapted_iou'])}** | Label-free test-time adapted |"
+            )
+        if "s2" in seg:
+            t2, bo2 = seg["s2"]["splits"]["test"], seg["s2"]["splits"]["bolivia"]
+            lines.append(
+                f"| **TerraMind U-Net (S2)** | This work (5 seeds) | Sentinel-2 (Optical) | "
+                f"**{_f(t2['iou_mean'])}** | **{_f(bo2['iou_mean'])}** | 252 hand chips |"
+            )
+        if "s1s2" in seg:
+            tf, bof = seg["s1s2"]["splits"]["test"], seg["s1s2"]["splits"]["bolivia"]
+            lines.append(
+                f"| **TerraMind Fused (S1+S2)** | This work (5 seeds) | Fused (SAR+Optical) | "
+                f"**{_f(tf['iou_mean'])}** | **{_f(bof['iou_mean'])}** | 252 hand chips |"
+            )
+
+    if r.get("domain_shift"):
+        ds_raw = r["domain_shift"]
+        lines += [
+            "",
+            "## Domain-shift aware adaptation (Test-Time Adaptive Normalization, AdaBN)",
+            "",
+            "Test-time adaptive normalization updates BatchNorm running statistics using unlabelled target",
+            "domain chips, reducing covariate shift without modifying model weights.",
+            "",
+            "| Modality | Target Region / Event | Chips | Standard Fixed-BN IoU | Adapted AdaBN IoU | Gain | Shift Distance |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        modalities = [m for m in ("s1", "s2", "s1s2") if m in ds_raw] or [None]
+        for mod in modalities:
+            ds = ds_raw[mod] if mod else ds_raw
+            mod_label = M.get(mod, mod) if mod else "Radar (S1)"
+            if "bolivia" in ds:
+                b = ds["bolivia"]
+                dist = b.get("domain_shift", {}).get("distance")
+                dist_str = _f(dist, 2) if dist is not None else "-"
+                lines.append(
+                    f"| {mod_label} | Bolivia (Unseen Region) | {b['chips']} | {_f(b['standard_iou'])} | "
+                    f"**{_f(b['adapted_iou'])}** | **{b['gain']:+.3f}** | {dist_str} |"
+                )
+            for ev_name, row in ds.get("events", {}).items():
+                dist = row.get("domain_shift_distance")
+                dist_str = _f(dist, 2) if dist is not None else "-"
+                lines.append(
+                    f"| {mod_label} | {ev_name} (Test) | {row['chips']} | {_f(row['standard_iou'])} | "
+                    f"**{_f(row['adapted_iou'])}** | **{row['gain']:+.3f}** | {dist_str} |"
+                )
+            if "test" in ds:
+                t = ds["test"]
+                dist = t.get("domain_shift", {}).get("distance")
+                dist_str = _f(dist, 2) if dist is not None else "-"
+                lines.append(
+                    f"| {mod_label} | Full Test Split (Pooled) | {t['chips']} | {_f(t['standard_iou'])} | "
+                    f"**{_f(t['adapted_iou'])}** | **{t['gain']:+.3f}** | {dist_str} |"
                 )
 
     if r["retrieval"]:
