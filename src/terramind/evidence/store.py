@@ -375,7 +375,15 @@ def _candidate_events_and_scenes() -> list[Evidence]:
 def _datasets() -> list[Evidence]:
     records = []
     for d in registry.load_datasets().values():
-        verified = "verified" if d.licence_verified else "recorded from memory and NOT verified"
+        verified = (
+            "verified"
+            if d.licence_verified
+            else (
+                "checked upstream — NO verified redistribution licence"
+                if d.licence_checked_on
+                else "recorded from memory and NOT verified"
+            )
+        )
         records.append(
             Evidence(
                 id=f"dataset:{d.id}",

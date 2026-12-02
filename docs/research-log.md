@@ -682,20 +682,29 @@ climate tests):
   verdict upgraded to `supported; generalisation hardened across continents and climates`.
 
 **Domain-shift aware model & published baseline comparisons (2026-11-28).**
-- **Published Baselines:** Directly benchmarked against published literature on Sen1Floods11:
-  Bonafilia et al. (CVPRW 2020; S1 FCNN hand-labelled 0.313, Otsu 0.359, S2 FCNN 0.408)
-  and NASA/IBM Prithvi-EO-1.0-100M (0.805 test, 0.780 Bolivia). Our S1 U-Net (0.648 test,
-  0.628 Bolivia) outperforms Bonafilia et al. by +0.335 test IoU; our S2 U-Net (0.845 test,
-  0.802 Bolivia) exceeds Prithvi-100M.
-- **Domain-Shift Estimator:** Implemented `DomainShiftEstimator` in `src/terramind/models/domain_shift.py`
-  computing standardised moment distances ($D_{shift}$) relative to the 252 training chips.
-- **Test-Time Adaptation (AdaBN):** Implemented label-free covariate shift adaptation updating
-  BatchNorm running moments on unseen target chips without altering weights.
-- **Adaptation Results:** On unseen Bolivia holdout, AdaBN lifts water IoU from 0.598 to 0.667
-  (+0.068 gain, F1 from 0.749 to 0.800). On Somalia (arid shift), IoU improves from 0.375
-  to 0.487 (+0.112 gain); on Ghana (tropical shift), from 0.481 to 0.564 (+0.084 gain).
-- **Validation:** Added published baselines table and domain-shift adaptation table to
-  `docs/results.md` and `experiments/results.json`. Added 4 unit tests in `tests/test_domain_shift.py`.
+- **Published Baselines (Protocol-Audited):** Compared against published Sen1Floods11 reference
+  metrics: Bonafilia et al. (CVPRW 2020; Table 1 test AW IoU: Otsu 0.359, hand-labelled FCNN
+  0.313, S1-weak 0.309, S2-weak 0.408; Table 2 Bolivia S1-weak AW IoU 0.387, unprinted cells
+  kept as `n/a`) and NASA/IBM Prithvi-EO-1.0-100M (Water IoU 0.805 test, 0.780 Bolivia),
+  explicitly noting band-count, masking, and label-definition differences in `docs/results.md`.
+- **Domain-Shift Estimator & Selective AdaBN (Sprint 8 Phase A, 2026-12-03):** Discovered
+  across 5 seeds that blind AdaBN actually lowered 5-seed S1 Bolivia IoU (`0.628 -> 0.620`)
+  and caused severe drops on S2/S1+S2 outliers (`-0.510` on Pakistan S2). Implemented
+  label-free **Selective AdaBN** in `src/terramind/models/domain_shift.py` combining minimum
+  shift gating ($D_{\text{shift}} \ge 0.15$), conservative prior shrinkage ($\alpha = 0.25$
+  when $D_{\text{shift}} > 0.50$), and unsupervised entropy/water-fraction consistency checks.
+- **5-Seed Adaptation Results:** On S1, Selective AdaBN rejected harmful events (`0/5`
+  accepted on India, Nigeria, Pakistan, Paraguay, Spain, Sri-Lanka; zero regressions across
+  all 11 events) while lifting 5-seed Bolivia (`0.628 -> 0.652`, `+0.024`), Somalia (`0.453 ->
+  0.534`, `+0.080`), Ghana (`0.512 -> 0.548`, `+0.035`), and Mekong (`0.838 -> 0.852`, `+0.013`).
+  On S2 and S1+S2, it prevented the `-0.510`/`-0.458` Pakistan drops while lifting Bolivia
+  (`+0.003` S2, `+0.008` S1+S2).
+- **Sprint 8 P0 Reproducibility & Integrity Fixes (2026-12-03):**
+  - Rewrote `README.md` to reflect current subsystems, negative results, and clean-checkout reproduction.
+  - Corrected `sen1floods11` in `configs/datasets.yaml` to `licence_verified: false` (since no
+    upstream LICENSE exists) and updated `src/terramind/evidence/store.py` caveat wording.
+  - Verified full test suite (`51 passed, 1 skipped` offline + `6 passed` API + `9 passed` core)
+    and Next.js Earth Explorer production build (`npm --prefix apps/web run build`).
 
 **Open items.**
 

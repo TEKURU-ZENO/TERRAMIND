@@ -82,59 +82,71 @@ the honest uncertainty about performance on a new event.
 
 | Model / System | Reference | Sensor Input | Test Water IoU | Bolivia Unseen IoU | Training Supervision |
 |---|---|---|---|---|---|
-| Otsu threshold on VH band | Bonafilia et al. (2020) Table 1 | Sentinel-1 (SAR) | 0.359 | 0.330 | None (unsupervised threshold) |
-| FCNN (10-layer fully convolutional) | Bonafilia et al. (2020) Table 1 & 2 | Sentinel-1 (SAR) | 0.312 | 0.330 | 252 hand-labelled chips |
-| FCNN | Bonafilia et al. (2020) Table 1 | Sentinel-1 (SAR) | 0.309 | 0.315 | 4,446 weakly-labelled SAR chips |
-| FCNN | Bonafilia et al. (2020) Table 1 | Sentinel-2 (Optical) | 0.408 | 0.380 | 4,446 weakly-labelled optical chips |
-| ViT-B (100M foundation model) | Prithvi-EO-1.0-100M-sen1floods11 | Sentinel-2 (6-band Optical) | 0.805 | 0.779 | Pretrained on 4.2M scenes + fine-tuned on Sen1Floods11 |
+| Otsu threshold on VH band | Bonafilia et al. (2020) Table 1 | Sentinel-1 (SAR) | 0.359 | n/a | None (unsupervised threshold) |
+| FCNN (fully convolutional) | Bonafilia et al. (2020) Table 1 | Sentinel-1 (SAR) | 0.312 | n/a | 252 hand-labelled chips |
+| FCNN | Bonafilia et al. (2020) Table 1 & 2 | Sentinel-1 (SAR) | 0.309 | 0.387 | 4,446 weakly-labelled SAR chips |
+| FCNN | Bonafilia et al. (2020) Table 1 | Sentinel-2 (Optical) | 0.408 | n/a | 4,446 weakly-labelled optical chips |
+| ViT-B (100M foundation model) | Prithvi-EO-1.0-100M-sen1floods11 | Sentinel-2 (6 HLS bands) | 0.805 | 0.779 | Pretrained HLS + fine-tuned on Sen1Floods11 |
+
+> **Protocol audit notes:** Published numbers above are reproduced directly from the cited
+> papers/model cards under their own splits, preprocessing, and class definitions and are
+> not re-run under identical transforms. Bonafilia et al. (2020) Table 1/2 reports All Water
+> (AW) IoU on 512x512 tiles (`fcnn_s1_weak` weak training pool also overlaps Bolivia; unprinted
+> Table 2 Bolivia cells are omitted as `n/a`). `Prithvi-EO-1.0-100M` uses 6 HLS-equivalent
+> bands (vs. our 13-band S2 U-Net); our in-repo E2 ablation compares a 6-band U-Net (`0.839`
+> test / `0.782` Bolivia) directly against `Prithvi-EO-2.0-100M-TL` (`0.817` / `0.691`)
+> under identical masking and crops. S2 and S1+S2 TerraMind runs use `eval_common_mask=true`
+> (valid in both sensors), whereas S1 uses all valid SAR pixels.
+
 | **TerraMind U-Net (S1)** | This work (5 seeds) | Sentinel-1 (SAR) | **0.648** | **0.628** | 252 hand chips |
-| **TerraMind U-Net + AdaBN** | This work (Domain-adapted) | Sentinel-1 (SAR) | **0.652** | **0.667** | Label-free test-time adapted |
+| **TerraMind U-Net + Selective AdaBN** | This work (5 seeds, gated) | Sentinel-1 (SAR) | **0.648** | **0.652** | Label-free selective test-time adapted |
 | **TerraMind U-Net (S2)** | This work (5 seeds) | Sentinel-2 (Optical) | **0.845** | **0.802** | 252 hand chips |
 | **TerraMind Fused (S1+S2)** | This work (5 seeds) | Fused (SAR+Optical) | **0.834** | **0.757** | 252 hand chips |
 
-## Domain-shift aware adaptation (Test-Time Adaptive Normalization, AdaBN)
+## Domain-shift aware adaptation (Selective AdaBN, 5 seeds)
 
-Test-time adaptive normalization updates BatchNorm running statistics using unlabelled target
-domain chips, reducing covariate shift without modifying model weights.
+Selective AdaBN gates test-time BatchNorm updates using label-free covariate shift
+distance, prior shrinkage on extreme shifts, and unsupervised water-fraction / entropy
+consistency checks to prevent harmful adaptations.
 
-| Modality | Target Region / Event | Chips | Standard Fixed-BN IoU | Adapted AdaBN IoU | Gain | Shift Distance |
-|---|---|---|---|---|---|---|
-| Radar (S1) | Bolivia (Unseen Region) | 15 | 0.598 | **0.667** | **+0.068** | 0.24 |
-| Radar (S1) | Ghana (Test) | 11 | 0.481 | **0.564** | **+0.084** | 0.25 |
-| Radar (S1) | India (Test) | 14 | 0.695 | **0.661** | **-0.034** | 0.31 |
-| Radar (S1) | Mekong (Test) | 6 | 0.837 | **0.849** | **+0.011** | 0.23 |
-| Radar (S1) | Nigeria (Test) | 4 | 0.863 | **0.811** | **-0.052** | 0.38 |
-| Radar (S1) | Pakistan (Test) | 6 | 0.162 | **0.122** | **-0.039** | 0.44 |
-| Radar (S1) | Paraguay (Test) | 14 | 0.582 | **0.508** | **-0.074** | 0.07 |
-| Radar (S1) | Somalia (Test) | 6 | 0.375 | **0.487** | **+0.112** | 0.21 |
-| Radar (S1) | Spain (Test) | 6 | 0.729 | **0.662** | **-0.067** | 1.10 |
-| Radar (S1) | Sri-Lanka (Test) | 9 | 0.879 | **0.774** | **-0.106** | 0.28 |
-| Radar (S1) | USA (Test) | 14 | 0.543 | **0.539** | **-0.005** | 0.17 |
-| Radar (S1) | Full Test Split (Pooled) | 90 | 0.651 | **0.652** | **+0.001** | 0.12 |
-| Optical (S2) | Bolivia (Unseen Region) | 15 | 0.802 | **0.798** | **-0.004** | 1.81 |
-| Optical (S2) | Ghana (Test) | 11 | 0.569 | **0.602** | **+0.033** | 0.63 |
-| Optical (S2) | India (Test) | 14 | 0.901 | **0.855** | **-0.046** | 1.19 |
-| Optical (S2) | Mekong (Test) | 6 | 0.935 | **0.915** | **-0.020** | 0.74 |
-| Optical (S2) | Nigeria (Test) | 4 | 0.939 | **0.934** | **-0.005** | 0.70 |
-| Optical (S2) | Pakistan (Test) | 6 | 0.803 | **0.395** | **-0.408** | 1.87 |
-| Optical (S2) | Paraguay (Test) | 14 | 0.728 | **0.531** | **-0.198** | 1.01 |
-| Optical (S2) | Somalia (Test) | 6 | 0.817 | **0.626** | **-0.192** | 1.14 |
-| Optical (S2) | Spain (Test) | 6 | 0.853 | **0.659** | **-0.193** | 1.07 |
-| Optical (S2) | Sri-Lanka (Test) | 9 | 0.928 | **0.908** | **-0.021** | 1.00 |
-| Optical (S2) | USA (Test) | 14 | 0.787 | **0.778** | **-0.009** | 1.10 |
-| Optical (S2) | Full Test Split (Pooled) | 90 | 0.850 | **0.847** | **-0.003** | 0.21 |
-| Fused (S1+S2) | Bolivia (Unseen Region) | 15 | 0.736 | **0.677** | **-0.059** | 1.59 |
-| Fused (S1+S2) | Ghana (Test) | 11 | 0.601 | **0.647** | **+0.046** | 0.58 |
-| Fused (S1+S2) | India (Test) | 14 | 0.889 | **0.814** | **-0.075** | 1.07 |
-| Fused (S1+S2) | Mekong (Test) | 6 | 0.929 | **0.927** | **-0.002** | 0.67 |
-| Fused (S1+S2) | Nigeria (Test) | 4 | 0.941 | **0.933** | **-0.008** | 0.66 |
-| Fused (S1+S2) | Pakistan (Test) | 6 | 0.821 | **0.252** | **-0.569** | 1.68 |
-| Fused (S1+S2) | Paraguay (Test) | 14 | 0.724 | **0.703** | **-0.021** | 0.89 |
-| Fused (S1+S2) | Somalia (Test) | 6 | 0.784 | **0.637** | **-0.147** | 1.01 |
-| Fused (S1+S2) | Spain (Test) | 6 | 0.834 | **0.690** | **-0.145** | 1.08 |
-| Fused (S1+S2) | Sri-Lanka (Test) | 9 | 0.908 | **0.899** | **-0.008** | 0.90 |
-| Fused (S1+S2) | USA (Test) | 14 | 0.740 | **0.746** | **+0.006** | 0.97 |
-| Fused (S1+S2) | Full Test Split (Pooled) | 90 | 0.840 | **0.812** | **-0.028** | 0.20 |
+| Modality | Target Region / Event | Chips | Fixed-BN IoU | Blind AdaBN | Selective AdaBN | Gain | Accepted | Shift Dist |
+|---|---|---|---|---|---|---|---|---|
+| Radar (S1) | Bolivia (Unseen Region) | 15 | 0.628 | 0.620 | **0.652** | **+0.024** | 2/5 | 0.24 |
+| Radar (S1) | Ghana (Test) | 11 | 0.512 | 0.560 | **0.548** | **+0.035** | 4/5 | 0.25 |
+| Radar (S1) | India (Test) | 14 | 0.703 | 0.669 | **0.703** | **+0.000** | 0/5 | 0.31 |
+| Radar (S1) | Mekong (Test) | 6 | 0.838 | 0.852 | **0.852** | **+0.013** | 5/5 | 0.23 |
+| Radar (S1) | Nigeria (Test) | 4 | 0.862 | 0.813 | **0.862** | **+0.000** | 0/5 | 0.38 |
+| Radar (S1) | Pakistan (Test) | 6 | 0.184 | 0.137 | **0.184** | **+0.000** | 0/5 | 0.44 |
+| Radar (S1) | Paraguay (Test) | 14 | 0.562 | 0.537 | **0.562** | **+0.000** | 0/5 | 0.07 |
+| Radar (S1) | Somalia (Test) | 6 | 0.453 | 0.534 | **0.534** | **+0.080** | 5/5 | 0.21 |
+| Radar (S1) | Spain (Test) | 6 | 0.720 | 0.666 | **0.720** | **+0.000** | 0/5 | 1.10 |
+| Radar (S1) | Sri-Lanka (Test) | 9 | 0.864 | 0.809 | **0.864** | **+0.000** | 0/5 | 0.28 |
+| Radar (S1) | USA (Test) | 14 | 0.514 | 0.521 | **0.518** | **+0.003** | 4/5 | 0.17 |
+| Radar (S1) | Full Test Split (Pooled) | 90 | 0.648 | 0.651 | **0.648** | **+0.000** | 0/5 | 0.12 |
+| Optical (S2) | Bolivia (Unseen Region) | 15 | 0.801 | 0.772 | **0.803** | **+0.003** | 2/5 | 1.81 |
+| Optical (S2) | Ghana (Test) | 11 | 0.546 | 0.616 | **0.575** | **+0.029** | 5/5 | 0.63 |
+| Optical (S2) | India (Test) | 14 | 0.896 | 0.796 | **0.896** | **+0.000** | 0/5 | 1.19 |
+| Optical (S2) | Mekong (Test) | 6 | 0.932 | 0.916 | **0.933** | **+0.001** | 5/5 | 0.74 |
+| Optical (S2) | Nigeria (Test) | 4 | 0.937 | 0.928 | **0.937** | **+0.000** | 0/5 | 0.70 |
+| Optical (S2) | Pakistan (Test) | 6 | 0.823 | 0.313 | **0.823** | **+0.000** | 0/5 | 1.87 |
+| Optical (S2) | Paraguay (Test) | 14 | 0.729 | 0.555 | **0.713** | **-0.016** | 5/5 | 1.01 |
+| Optical (S2) | Somalia (Test) | 6 | 0.799 | 0.689 | **0.796** | **-0.003** | 2/5 | 1.14 |
+| Optical (S2) | Spain (Test) | 6 | 0.848 | 0.620 | **0.848** | **+0.000** | 0/5 | 1.07 |
+| Optical (S2) | Sri-Lanka (Test) | 9 | 0.917 | 0.904 | **0.917** | **+0.000** | 0/5 | 1.00 |
+| Optical (S2) | USA (Test) | 14 | 0.792 | 0.734 | **0.785** | **-0.007** | 4/5 | 1.10 |
+| Optical (S2) | Full Test Split (Pooled) | 90 | 0.845 | 0.832 | **0.845** | **+0.000** | 0/5 | 0.21 |
+| Fused (S1+S2) | Bolivia (Unseen Region) | 15 | 0.757 | 0.740 | **0.764** | **+0.008** | 2/5 | 1.59 |
+| Fused (S1+S2) | Ghana (Test) | 11 | 0.611 | 0.650 | **0.624** | **+0.013** | 5/5 | 0.58 |
+| Fused (S1+S2) | India (Test) | 14 | 0.883 | 0.825 | **0.883** | **+0.000** | 0/5 | 1.07 |
+| Fused (S1+S2) | Mekong (Test) | 6 | 0.927 | 0.908 | **0.926** | **-0.000** | 5/5 | 0.67 |
+| Fused (S1+S2) | Nigeria (Test) | 4 | 0.939 | 0.937 | **0.939** | **+0.000** | 0/5 | 0.66 |
+| Fused (S1+S2) | Pakistan (Test) | 6 | 0.761 | 0.303 | **0.761** | **+0.000** | 0/5 | 1.68 |
+| Fused (S1+S2) | Paraguay (Test) | 14 | 0.738 | 0.681 | **0.743** | **+0.005** | 5/5 | 0.89 |
+| Fused (S1+S2) | Somalia (Test) | 6 | 0.784 | 0.687 | **0.784** | **+0.000** | 0/5 | 1.01 |
+| Fused (S1+S2) | Spain (Test) | 6 | 0.831 | 0.734 | **0.831** | **+0.000** | 0/5 | 1.08 |
+| Fused (S1+S2) | Sri-Lanka (Test) | 9 | 0.901 | 0.909 | **0.901** | **+0.000** | 0/5 | 0.90 |
+| Fused (S1+S2) | USA (Test) | 14 | 0.752 | 0.760 | **0.752** | **+0.000** | 2/5 | 0.97 |
+| Fused (S1+S2) | Full Test Split (Pooled) | 90 | 0.834 | 0.824 | **0.834** | **+0.000** | 0/5 | 0.20 |
 
 ## Retrieval (36 generated queries, k = 10)
 
@@ -253,4 +265,4 @@ Predicting dry cells (Brier score, lower is better):
 | Unseen-climate regime evaluation | pass | Radar (S1) 2 climates |
 | Multi-seed transfer folds | pass | up to 3 seeds per fold |
 | Published baseline comparison reported | pass | Bonafilia et al. (CVPRW 2020) and NASA/IBM Prithvi-100M benchmarks |
-| Domain-shift aware adaptation evaluated | pass | AdaBN test-time adaptation on Bolivia (+0.068 IoU gain) |
+| Domain-shift aware adaptation evaluated | pass | Selective AdaBN on Bolivia (+0.024 5-seed IoU gain; vs blind -0.008) |

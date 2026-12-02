@@ -89,12 +89,16 @@ further evaluate leave-one-continent-out (LOCO across Africa, Asia, and South Am
 completely removing same-continent training data) and leave-one-climate-out (LCO across
 Arid and Temperate flood regimes).
 
-**Domain-shift awareness and published baselines.** To address covariate shift across
-unseen geographic domains, we implement label-free test-time adaptive normalization
-(AdaBN; Li et al., 2018), updating running moments on unseen target chips without altering
-model weights. All models are benchmarked directly against published baselines on
-Sen1Floods11: Bonafilia et al. (CVPRW 2020; FCNN hand-labelled 0.313, Otsu 0.359) and
-NASA/IBM Prithvi-EO-1.0-100M (0.805 on test, 0.780 on Bolivia).
+**Domain-shift awareness and published baselines.** Because blind test-time BatchNorm
+adaptation (AdaBN; Li et al., 2018) can degrade performance on outlier batches or near-in-distribution
+events, we implement **Selective AdaBN**: candidate updates are blended with prior source statistics
+under large covariate shifts ($\alpha = 0.25$ for $D_{\text{shift}} > 0.50$, $\alpha = 1.0$ otherwise)
+and gated using strictly label-free safety checks (minimum shift $D_{\text{shift}} \ge 0.15$,
+no predicted water collapse, no foreground explosion, and bounded prediction entropy rise).
+All models are also compared against published Sen1Floods11 reference benchmarks: Bonafilia et al.
+(CVPRW 2020; Table 1 test AW IoU: Otsu 0.359, FCNN hand-labelled 0.313, S2-weak 0.408; Table 2 Bolivia AW IoU:
+S1-weak 0.387) and NASA/IBM Prithvi-EO-1.0-100M (Water IoU: 0.805 test, 0.780 Bolivia), noting
+protocol differences in band counts, class definitions, and valid-pixel masking.
 
 **Evidence and agents.** An evidence store of 890 records built from run files
 and configuration; retrieval scored by semantic, spatial, temporal and
@@ -161,13 +165,14 @@ main uncertainty. Radar fails on Pakistan (0.18) and is weak on Somalia, the
 USA and Ghana; optical's worst test event is Ghana (0.55). On unseen Bolivia,
 fusion (0.757) is below optical (0.802) with non-overlapping seed ranges.
 
-Relative to published benchmarks on Sen1Floods11, our Sentinel-1 U-Net (0.648
-test, 0.628 Bolivia) substantially outperforms the original published baseline
-of Bonafilia et al. (0.313 test, 0.330 Bolivia for 10-layer FCNN; 0.359 for Otsu
-thresholding). On optical imagery, our Sentinel-2 U-Net (0.845 test, 0.802 Bolivia)
-exceeds the published Prithvi-EO-1.0-100M foundation model benchmark (0.805 test,
-0.780 Bolivia), demonstrating that a properly regularized supervised U-Net remains
-highly competitive with or superior to early foundation models on this task.
+Relative to published Sen1Floods11 reference metrics (evaluated under each source paper's own
+preprocessing and class definitions), our Sentinel-1 U-Net (0.648 test, 0.628 Bolivia) exceeds
+Bonafilia et al.'s Table 1 test All-Water IoU baselines (0.313 hand-labelled FCNN, 0.359 Otsu)
+and Table 2 Bolivia S1-weak AW IoU (0.387, whose weak pool also includes Bolivia). On optical imagery,
+our 13-band Sentinel-2 U-Net (0.845 test, 0.802 Bolivia) exceeds the published 6-band HLS-adapted
+Prithvi-EO-1.0-100M Water IoU (0.805 test, 0.780 Bolivia), consistent with our in-repo E2 control
+comparing a 6-band U-Net (0.839 test, 0.782 Bolivia) against Prithvi-EO-2.0-100M-TL (0.817, 0.691)
+under identical masking.
 
 ### 5.2 Calibration
 
@@ -198,14 +203,16 @@ Holding out the entire Temperate regime (Spain, USA, Paraguay) incurs a drop of 
 0.543 IoU despite the complete absence of arid training data. Figure 6 summarises seen
 versus unseen IoU across continents and climates.
 
-**Domain-shift adaptation (AdaBN).** When deploying to unseen regions, sensor backscatter
-distributions shift significantly. By applying label-free test-time adaptive normalization
-(AdaBN; Li et al., 2018), the radar model updates its activation moments on target chips.
-On the unseen Bolivia holdout, AdaBN lifts water IoU from 0.598 to 0.667 (+0.068 gain,
-F1 from 0.749 to 0.800). On challenging arid and tropical test events, AdaBN similarly
-yields substantial gains: Somalia improves from 0.375 to 0.487 (+0.112 gain) and Ghana
-from 0.481 to 0.564 (+0.084 gain), confirming that test-time domain adaptation effectively
-mitigates covariate shift in remote sensing flood delineation without ground truth labels.
+**Domain-shift adaptation (Selective AdaBN, 5 seeds).** Across 5 random seeds, blind AdaBN
+helps specific radar shifts (Somalia 0.453 to 0.534, Ghana 0.512 to 0.560, Mekong 0.838 to 0.852)
+but degrades performance on other events and modalities—lowering 5-seed Bolivia radar IoU slightly
+(0.628 to 0.620, -0.008) and causing severe drops on outlier optical batches (Pakistan S2 0.823 to 0.313,
+Spain S2 0.848 to 0.620). Applying label-free Selective AdaBN fixes this failure mode: on radar (S1),
+it rejects all 6 harmful/unshifted events (0/5 accepted, zero regression across all 11 events) while
+lifting 5-seed Bolivia from 0.628 to 0.652 (+0.024), Somalia to 0.534 (+0.080), Ghana to 0.548 (+0.035),
+and Mekong to 0.852 (+0.013). Across optical and fused models, Selective AdaBN eliminates the catastrophic
+Pakistan (-0.510 / -0.458) and Spain (-0.228 / -0.096) regressions while retaining small unseen-Bolivia gains
+(S2 +0.003 to 0.803; S1+S2 +0.008 to 0.764).
 
 ### 5.4 Retrieval
 

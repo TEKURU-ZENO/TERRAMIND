@@ -1,10 +1,12 @@
 # Dataset and licence registry.
 #
 # Every dataset must have an entry here before code reads it.
-# `licence_verified: true` means the licence below was read on the provider's own
-# page or licence document (`licence_source`) on `licence_checked_on`.
-# `licence_verified: false` means it could not be confirmed there; check before
-# redistributing anything derived from that dataset or publishing results.
+# `licence_verified: true` means an explicit licence/legal notice granting
+# use was read on the provider's own page or licence document (`licence_source`)
+# on `licence_checked_on`.
+# `licence_verified: false` means either it could not be confirmed there, or the
+# upstream repository states no licence at all; check terms before redistributing
+# anything derived from that dataset or publishing results.
 # Nothing here is legal advice.
 
 datasets:
@@ -228,7 +230,7 @@ datasets:
     licence: >-
       None stated: the GitHub API reports no licence and the repository has no
       LICENSE file
-    licence_verified: true
+    licence_verified: false
     licence_checked_on: "2026-11-12"
     licence_source: https://api.github.com/repos/cloudtostreet/Sen1Floods11
     attribution: >-
@@ -239,10 +241,12 @@ datasets:
     used_for: [flood-segmentation-baseline]
     notes: >
       446 hand-labelled chips across 11 flood events. Official split holds out
-      Bolivia as a geographically unseen test set. "Verified" here means it was
-      verified that no licence is given. Without one, default copyright applies:
-      ask the authors before redistributing chips or derived imagery. The
-      underlying Sentinel imagery is under the Copernicus terms.
+      Bolivia as a geographically unseen test set. Upstream repository checked
+      on 2026-11-12 and confirmed to have no LICENSE file; marked
+      licence_verified: false because default copyright applies and no
+      redistribution permission is granted. Ask the authors before
+      redistributing chips or derived labels. Underlying Sentinel imagery is
+      under the Copernicus terms.
 
   - id: xbd
     name: xBD / xView2

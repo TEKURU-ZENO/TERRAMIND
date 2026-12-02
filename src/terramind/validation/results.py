@@ -288,7 +288,17 @@ def _unseen_climate(segmentation: dict) -> dict:
 
 
 def _published_baselines() -> dict:
-    """Published literature baselines on Sen1Floods11 benchmark."""
+    """Published literature baselines on Sen1Floods11 benchmark (audited metrics only).
+
+    Protocol audit notes:
+    - Bonafilia et al. (CVPRW 2020) Table 1 reports All Water (AW) IoU across the 10-event
+      test split on 512x512 tiles; Table 2 reports Bolivia AW IoU (0.3871) and Flood Water
+      (FW) IoU (0.3296) for Sentinel-1 Weak. Unprinted Bolivia cells are kept as None rather
+      than estimated.
+    - Prithvi-EO-1.0-100M-sen1floods11 reports single-class Water/Flood IoU (0.8046 test,
+      0.7795 Bolivia) using 6 HLS-equivalent optical bands; TerraMind's 6-band E2 control
+      compares Prithvi-EO-2.0-100M-TL against a 6-band U-Net under identical preprocessing.
+    """
     return {
         "bonafilia_2020": {
             "citation": "Bonafilia et al., CVPR Workshops 2020 (Sen1Floods11)",
@@ -299,23 +309,26 @@ def _published_baselines() -> dict:
                     "input": "Sentinel-1 (SAR)",
                     "training": "None (unsupervised threshold)",
                     "test_iou": 0.3591,
-                    "bolivia_iou": 0.3300,
+                    "bolivia_iou": None,
+                    "metric_note": "All Water (AW) IoU on 10-event test split",
                 },
                 "fcnn_s1_hand": {
-                    "source": "Bonafilia et al. (2020) Table 1 & 2",
-                    "architecture": "FCNN (10-layer fully convolutional)",
+                    "source": "Bonafilia et al. (2020) Table 1",
+                    "architecture": "FCNN (fully convolutional)",
                     "input": "Sentinel-1 (SAR)",
                     "training": "252 hand-labelled chips",
                     "test_iou": 0.3125,
-                    "bolivia_iou": 0.3296,
+                    "bolivia_iou": None,
+                    "metric_note": "All Water (AW) IoU on 10-event test split",
                 },
                 "fcnn_s1_weak": {
-                    "source": "Bonafilia et al. (2020) Table 1",
+                    "source": "Bonafilia et al. (2020) Table 1 & 2",
                     "architecture": "FCNN",
                     "input": "Sentinel-1 (SAR)",
                     "training": "4,446 weakly-labelled SAR chips",
                     "test_iou": 0.3092,
-                    "bolivia_iou": 0.3150,
+                    "bolivia_iou": 0.3871,
+                    "metric_note": "AW IoU (Bolivia FW IoU = 0.3296; weak pool includes Bolivia region)",
                 },
                 "fcnn_s2_weak": {
                     "source": "Bonafilia et al. (2020) Table 1",
@@ -323,20 +336,22 @@ def _published_baselines() -> dict:
                     "input": "Sentinel-2 (Optical)",
                     "training": "4,446 weakly-labelled optical chips",
                     "test_iou": 0.4084,
-                    "bolivia_iou": 0.3800,
+                    "bolivia_iou": None,
+                    "metric_note": "All Water (AW) IoU on 10-event test split",
                 },
             },
         },
         "prithvi_100m": {
-            "citation": "NASA & IBM, 2023 / arXiv:2412.02732",
+            "citation": "NASA & IBM (Prithvi-EO-1.0-100M-sen1floods11)",
             "models": {
                 "prithvi_100m_s2": {
                     "source": "Prithvi-EO-1.0-100M-sen1floods11",
                     "architecture": "ViT-B (100M foundation model)",
-                    "input": "Sentinel-2 (6-band Optical)",
-                    "training": "Pretrained on 4.2M scenes + fine-tuned on Sen1Floods11",
+                    "input": "Sentinel-2 (6 HLS bands)",
+                    "training": "Pretrained HLS + fine-tuned on Sen1Floods11",
                     "test_iou": 0.8046,
                     "bolivia_iou": 0.7795,
+                    "metric_note": "Water/Flood class IoU (2-class mIoU = 0.8868 test, 0.8666 Bolivia)",
                 },
             },
         },

@@ -97,7 +97,8 @@ def checks(r: dict) -> list[dict]:
     add(
         "Domain-shift aware adaptation evaluated",
         has_ds,
-        f"AdaBN test-time adaptation on Bolivia (+{s1_ds['bolivia']['gain']:.3f} IoU gain)"
+        f"Selective AdaBN on Bolivia ({s1_ds['bolivia']['gain']:+.3f} 5-seed IoU gain; "
+        f"vs blind {s1_ds['bolivia'].get('blind_gain', s1_ds['bolivia']['gain']):+.3f})"
         if has_ds
         else "not evaluated",
     )
@@ -249,6 +250,19 @@ def markdown(r: dict, claims: list[dict], protocol: list[dict]) -> str:
                     f"| {m_info['architecture']} | {m_info['source']} | {m_info['input']} | "
                     f"{_f(m_info['test_iou'])} | {_f(m_info['bolivia_iou'])} | {m_info['training']} |"
                 )
+        lines += [
+            "",
+            "> **Protocol audit notes:** Published numbers above are reproduced directly from the cited",
+            "> papers/model cards under their own splits, preprocessing, and class definitions and are",
+            "> not re-run under identical transforms. Bonafilia et al. (2020) Table 1/2 reports All Water",
+            "> (AW) IoU on 512x512 tiles (`fcnn_s1_weak` weak training pool also overlaps Bolivia; unprinted",
+            "> Table 2 Bolivia cells are omitted as `n/a`). `Prithvi-EO-1.0-100M` uses 6 HLS-equivalent",
+            "> bands (vs. our 13-band S2 U-Net); our in-repo E2 ablation compares a 6-band U-Net (`0.839`",
+            "> test / `0.782` Bolivia) directly against `Prithvi-EO-2.0-100M-TL` (`0.817` / `0.691`)",
+            "> under identical masking and crops. S2 and S1+S2 TerraMind runs use `eval_common_mask=true`",
+            "> (valid in both sensors), whereas S1 uses all valid SAR pixels.",
+            "",
+        ]
         # Add TerraMind models for direct comparison
         if "s1" in seg:
             t1, bo1 = seg["s1"]["splits"]["test"], seg["s1"]["splits"]["bolivia"]
@@ -262,8 +276,8 @@ def markdown(r: dict, claims: list[dict], protocol: list[dict]) -> str:
             b_ds = s1_ds["bolivia"]
             test_ad = s1_ds.get("test", {}).get("adapted_iou", t1["iou_mean"])
             lines.append(
-                f"| **TerraMind U-Net + AdaBN** | This work (Domain-adapted) | Sentinel-1 (SAR) | "
-                f"**{_f(test_ad)}** | **{_f(b_ds['adapted_iou'])}** | Label-free test-time adapted |"
+                f"| **TerraMind U-Net + Selective AdaBN** | This work (5 seeds, gated) | Sentinel-1 (SAR) | "
+                f"**{_f(test_ad)}** | **{_f(b_ds['adapted_iou'])}** | Label-free selective test-time adapted |"
             )
         if "s2" in seg:
             t2, bo2 = seg["s2"]["splits"]["test"], seg["s2"]["splits"]["bolivia"]
@@ -282,41 +296,38 @@ def markdown(r: dict, claims: list[dict], protocol: list[dict]) -> str:
         ds_raw = r["domain_shift"]
         lines += [
             "",
-            "## Domain-shift aware adaptation (Test-Time Adaptive Normalization, AdaBN)",
+            "## Domain-shift aware adaptation (Selective AdaBN, 5 seeds)",
             "",
-            "Test-time adaptive normalization updates BatchNorm running statistics using unlabelled target",
-            "domain chips, reducing covariate shift without modifying model weights.",
+            "Selective AdaBN gates test-time BatchNorm updates using label-free covariate shift",
+            "distance, prior shrinkage on extreme shifts, and unsupervised water-fraction / entropy",
+            "consistency checks to prevent harmful adaptations.",
             "",
-            "| Modality | Target Region / Event | Chips | Standard Fixed-BN IoU | Adapted AdaBN IoU | Gain | Shift Distance |",
-            "|---|---|---|---|---|---|---|",
+            "| Modality | Target Region / Event | Chips | Fixed-BN IoU | Blind AdaBN | Selective AdaBN | Gain | Accepted | Shift Dist |",
+            "|---|---|---|---|---|---|---|---|---|",
         ]
+
+        def _ds_row(mod_lbl: str, target_lbl: str, row: dict, dist: float | None) -> str:
+            blind_str = _f(row.get("blind_adapted_iou", row.get("adapted_iou")))
+            acc = f"{row['accepted_seeds']}/{row['seeds']}" if "accepted_seeds" in row else "-"
+            dist_str = _f(dist, 2) if dist is not None else "-"
+            return (
+                f"| {mod_lbl} | {target_lbl} | {row['chips']} | {_f(row['standard_iou'])} | "
+                f"{blind_str} | **{_f(row['adapted_iou'])}** | **{row['gain']:+.3f}** | "
+                f"{acc} | {dist_str} |"
+            )
+
         modalities = [m for m in ("s1", "s2", "s1s2") if m in ds_raw] or [None]
         for mod in modalities:
             ds = ds_raw[mod] if mod else ds_raw
             mod_label = M.get(mod, mod) if mod else "Radar (S1)"
             if "bolivia" in ds:
                 b = ds["bolivia"]
-                dist = b.get("domain_shift", {}).get("distance")
-                dist_str = _f(dist, 2) if dist is not None else "-"
-                lines.append(
-                    f"| {mod_label} | Bolivia (Unseen Region) | {b['chips']} | {_f(b['standard_iou'])} | "
-                    f"**{_f(b['adapted_iou'])}** | **{b['gain']:+.3f}** | {dist_str} |"
-                )
+                lines.append(_ds_row(mod_label, "Bolivia (Unseen Region)", b, b.get("domain_shift", {}).get("distance")))
             for ev_name, row in ds.get("events", {}).items():
-                dist = row.get("domain_shift_distance")
-                dist_str = _f(dist, 2) if dist is not None else "-"
-                lines.append(
-                    f"| {mod_label} | {ev_name} (Test) | {row['chips']} | {_f(row['standard_iou'])} | "
-                    f"**{_f(row['adapted_iou'])}** | **{row['gain']:+.3f}** | {dist_str} |"
-                )
+                lines.append(_ds_row(mod_label, f"{ev_name} (Test)", row, row.get("domain_shift_distance")))
             if "test" in ds:
                 t = ds["test"]
-                dist = t.get("domain_shift", {}).get("distance")
-                dist_str = _f(dist, 2) if dist is not None else "-"
-                lines.append(
-                    f"| {mod_label} | Full Test Split (Pooled) | {t['chips']} | {_f(t['standard_iou'])} | "
-                    f"**{_f(t['adapted_iou'])}** | **{t['gain']:+.3f}** | {dist_str} |"
-                )
+                lines.append(_ds_row(mod_label, "Full Test Split (Pooled)", t, t.get("domain_shift", {}).get("distance")))
 
     if r["retrieval"]:
         lines += [

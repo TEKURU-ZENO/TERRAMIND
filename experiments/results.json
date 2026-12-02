@@ -1161,6 +1161,7 @@
     "domain_shift": {
       "s1": {
         "modality": "s1",
+        "seeds": 5,
         "source_means": [
           0.6146,
           0.4446
@@ -1171,11 +1172,19 @@
         ],
         "bolivia": {
           "chips": 15,
-          "standard_iou": 0.5984136003375852,
-          "adapted_iou": 0.6666032307763946,
-          "gain": 0.06818963043880943,
-          "standard_f1": 0.7487593952043453,
-          "adapted_f1": 0.7999543244205215,
+          "seeds": 5,
+          "standard_iou": 0.6283713993583331,
+          "standard_std": 0.04546978920580378,
+          "blind_adapted_iou": 0.6199188017569658,
+          "blind_gain": -0.008452597601367295,
+          "adapted_iou": 0.6520446215808747,
+          "adapted_std": 0.04897159377651532,
+          "gain": 0.023673222222541646,
+          "accepted_seeds": 2,
+          "gate_reasons": {
+            "accepted": 2,
+            "foreground_collapse": 3
+          },
           "domain_shift": {
             "distance": 0.2405,
             "shift_detected": false,
@@ -1195,22 +1204,22 @@
               0.0819,
               0.0908
             ]
-          },
-          "per_event": {
-            "Bolivia": {
-              "standard_iou": 0.5984136003375852,
-              "adapted_iou": 0.6666032307763946,
-              "gain": 0.06818963043880943
-            }
           }
         },
         "test": {
           "chips": 90,
-          "standard_iou": 0.6506475461930943,
-          "adapted_iou": 0.6518885569810783,
-          "gain": 0.0012410107879839982,
-          "standard_f1": 0.7883543009453345,
-          "adapted_f1": 0.7892645714217456,
+          "seeds": 5,
+          "standard_iou": 0.6475546544466474,
+          "standard_std": 0.009044503948910593,
+          "blind_adapted_iou": 0.6510650143124198,
+          "blind_gain": 0.0035103598657724167,
+          "adapted_iou": 0.6475546544466474,
+          "adapted_std": 0.009044503948910593,
+          "gain": 0.0,
+          "accepted_seeds": 0,
+          "gate_reasons": {
+            "negligible_shift": 5
+          },
           "domain_shift": {
             "distance": 0.1217,
             "shift_detected": false,
@@ -1230,135 +1239,376 @@
               0.0819,
               0.0908
             ]
-          },
-          "per_event": {
-            "Ghana": {
-              "standard_iou": 0.4805131111450182,
-              "adapted_iou": 0.49727808202772,
-              "gain": 0.01676497088270179
-            },
-            "India": {
-              "standard_iou": 0.6951068706498881,
-              "adapted_iou": 0.6981252815995508,
-              "gain": 0.0030184109496627087
-            },
-            "Mekong": {
-              "standard_iou": 0.8371306113241597,
-              "adapted_iou": 0.8343243048162117,
-              "gain": -0.0028063065079479976
-            },
-            "Nigeria": {
-              "standard_iou": 0.8627760608179746,
-              "adapted_iou": 0.8599850614517552,
-              "gain": -0.0027909993662194044
-            },
-            "Pakistan": {
-              "standard_iou": 0.16156748312553423,
-              "adapted_iou": 0.1715782368611907,
-              "gain": 0.010010753735656464
-            },
-            "Paraguay": {
-              "standard_iou": 0.5816773076860273,
-              "adapted_iou": 0.5843267252359646,
-              "gain": 0.002649417549937305
-            },
-            "Somalia": {
-              "standard_iou": 0.374561157897004,
-              "adapted_iou": 0.41246092715231786,
-              "gain": 0.03789976925531385
-            },
-            "Spain": {
-              "standard_iou": 0.7291680619532027,
-              "adapted_iou": 0.7252899708803545,
-              "gain": -0.0038780910728482
-            },
-            "Sri-Lanka": {
-              "standard_iou": 0.8793874414707984,
-              "adapted_iou": 0.8770003177955242,
-              "gain": -0.002387123675274161
-            },
-            "USA": {
-              "standard_iou": 0.5433326617457613,
-              "adapted_iou": 0.5342789877790528,
-              "gain": -0.00905367396670853
-            }
           }
         },
         "events": {
           "Ghana": {
             "chips": 11,
-            "standard_iou": 0.4805131111450182,
-            "adapted_iou": 0.5643471915176751,
-            "gain": 0.08383408037265688,
+            "seeds": 5,
+            "standard_iou": 0.5122824482595243,
+            "standard_std": 0.03402432416536123,
+            "blind_adapted_iou": 0.560262028316661,
+            "blind_gain": 0.04797958005713676,
+            "adapted_iou": 0.54756723021678,
+            "adapted_std": 0.046191866130750235,
+            "gain": 0.035284781957255706,
+            "accepted_seeds": 4,
+            "gate_reasons": {
+              "accepted": 4,
+              "entropy_spike": 1
+            },
+            "domain_shift": {
+              "distance": 0.2525,
+              "shift_detected": false,
+              "target_means": [
+                0.6215,
+                0.4496
+              ],
+              "target_stds": [
+                0.0658,
+                0.0753
+              ],
+              "source_means": [
+                0.6146,
+                0.4446
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908
+              ]
+            },
             "domain_shift_distance": 0.2525
           },
           "India": {
             "chips": 14,
-            "standard_iou": 0.6951068706498881,
-            "adapted_iou": 0.6607493057937257,
-            "gain": -0.03435756485616237,
+            "seeds": 5,
+            "standard_iou": 0.7028045505794163,
+            "standard_std": 0.008662389521199685,
+            "blind_adapted_iou": 0.6693938553752943,
+            "blind_gain": -0.03341069520412199,
+            "adapted_iou": 0.7028045505794163,
+            "adapted_std": 0.008662389521199685,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 0.3078,
+              "shift_detected": false,
+              "target_means": [
+                0.6103,
+                0.4435
+              ],
+              "target_stds": [
+                0.1079,
+                0.112
+              ],
+              "source_means": [
+                0.6146,
+                0.4446
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908
+              ]
+            },
             "domain_shift_distance": 0.3078
           },
           "Mekong": {
             "chips": 6,
-            "standard_iou": 0.8371306113241597,
-            "adapted_iou": 0.8485748115881906,
-            "gain": 0.011444200264030924,
+            "seeds": 5,
+            "standard_iou": 0.838280739453959,
+            "standard_std": 0.006801504748427119,
+            "blind_adapted_iou": 0.8517760902797912,
+            "blind_gain": 0.013495350825832197,
+            "adapted_iou": 0.8517760902797912,
+            "adapted_std": 0.003846108859391997,
+            "gain": 0.013495350825832197,
+            "accepted_seeds": 5,
+            "gate_reasons": {
+              "accepted": 5
+            },
+            "domain_shift": {
+              "distance": 0.2278,
+              "shift_detected": false,
+              "target_means": [
+                0.6275,
+                0.4649
+              ],
+              "target_stds": [
+                0.0795,
+                0.0867
+              ],
+              "source_means": [
+                0.6146,
+                0.4446
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908
+              ]
+            },
             "domain_shift_distance": 0.2278
           },
           "Nigeria": {
             "chips": 4,
-            "standard_iou": 0.8627760608179746,
-            "adapted_iou": 0.8111770809764927,
-            "gain": -0.051598979841481984,
+            "seeds": 5,
+            "standard_iou": 0.8619259688389247,
+            "standard_std": 0.004047072328985902,
+            "blind_adapted_iou": 0.8126552741997539,
+            "blind_gain": -0.049270694639170776,
+            "adapted_iou": 0.8619259688389247,
+            "adapted_std": 0.004047072328985902,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 0.379,
+              "shift_detected": false,
+              "target_means": [
+                0.5823,
+                0.419
+              ],
+              "target_stds": [
+                0.0798,
+                0.0959
+              ],
+              "source_means": [
+                0.6146,
+                0.4446
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908
+              ]
+            },
             "domain_shift_distance": 0.379
           },
           "Pakistan": {
             "chips": 6,
-            "standard_iou": 0.1615680784039202,
-            "adapted_iou": 0.12244822927102769,
-            "gain": -0.039119849132892515,
+            "seeds": 5,
+            "standard_iou": 0.18372825902628975,
+            "standard_std": 0.016099521935961633,
+            "blind_adapted_iou": 0.136681752246713,
+            "blind_gain": -0.04704650677957675,
+            "adapted_iou": 0.18372825902628975,
+            "adapted_std": 0.016099521935961633,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 0.4381,
+              "shift_detected": false,
+              "target_means": [
+                0.6127,
+                0.3943
+              ],
+              "target_stds": [
+                0.0946,
+                0.1038
+              ],
+              "source_means": [
+                0.6146,
+                0.4446
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908
+              ]
+            },
             "domain_shift_distance": 0.4381
           },
           "Paraguay": {
             "chips": 14,
-            "standard_iou": 0.5816773076860273,
-            "adapted_iou": 0.507902289125638,
-            "gain": -0.07377501856038937,
+            "seeds": 5,
+            "standard_iou": 0.5618760266542907,
+            "standard_std": 0.03661562628184796,
+            "blind_adapted_iou": 0.536938116719407,
+            "blind_gain": -0.02493790993488365,
+            "adapted_iou": 0.5618760266542907,
+            "adapted_std": 0.03661562628184796,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "negligible_shift": 5
+            },
+            "domain_shift": {
+              "distance": 0.0716,
+              "shift_detected": false,
+              "target_means": [
+                0.6206,
+                0.4473
+              ],
+              "target_stds": [
+                0.0838,
+                0.0923
+              ],
+              "source_means": [
+                0.6146,
+                0.4446
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908
+              ]
+            },
             "domain_shift_distance": 0.0716
           },
           "Somalia": {
             "chips": 6,
-            "standard_iou": 0.37455712424213056,
-            "adapted_iou": 0.486919637051191,
-            "gain": 0.11236251280906046,
+            "seeds": 5,
+            "standard_iou": 0.45306961569827264,
+            "standard_std": 0.06553405585228543,
+            "blind_adapted_iou": 0.5335635286957491,
+            "blind_gain": 0.08049391299747644,
+            "adapted_iou": 0.5335635286957491,
+            "adapted_std": 0.04950695401990552,
+            "gain": 0.08049391299747644,
+            "accepted_seeds": 5,
+            "gate_reasons": {
+              "accepted": 5
+            },
+            "domain_shift": {
+              "distance": 0.2095,
+              "shift_detected": false,
+              "target_means": [
+                0.5903,
+                0.4445
+              ],
+              "target_stds": [
+                0.0738,
+                0.0886
+              ],
+              "source_means": [
+                0.6146,
+                0.4446
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908
+              ]
+            },
             "domain_shift_distance": 0.2095
           },
           "Spain": {
             "chips": 6,
-            "standard_iou": 0.7291680619532027,
-            "adapted_iou": 0.6621143819248316,
-            "gain": -0.06705368002837109,
+            "seeds": 5,
+            "standard_iou": 0.7201897553414877,
+            "standard_std": 0.015866495611607034,
+            "blind_adapted_iou": 0.6659754542591362,
+            "blind_gain": -0.05421430108235148,
+            "adapted_iou": 0.7201897553414877,
+            "adapted_std": 0.015866495611607034,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 1.0974,
+              "shift_detected": true,
+              "target_means": [
+                0.5654,
+                0.3829
+              ],
+              "target_stds": [
+                0.1249,
+                0.1261
+              ],
+              "source_means": [
+                0.6146,
+                0.4446
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908
+              ]
+            },
             "domain_shift_distance": 1.0974
           },
           "Sri-Lanka": {
             "chips": 9,
-            "standard_iou": 0.8793851815492788,
-            "adapted_iou": 0.7738723148503155,
-            "gain": -0.10551286669896331,
+            "seeds": 5,
+            "standard_iou": 0.8638227110310389,
+            "standard_std": 0.022428409181100874,
+            "blind_adapted_iou": 0.8093541975176104,
+            "blind_gain": -0.05446851351342852,
+            "adapted_iou": 0.8638227110310389,
+            "adapted_std": 0.022428409181100874,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 0.285,
+              "shift_detected": false,
+              "target_means": [
+                0.641,
+                0.4561
+              ],
+              "target_stds": [
+                0.0773,
+                0.085
+              ],
+              "source_means": [
+                0.6146,
+                0.4446
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908
+              ]
+            },
             "domain_shift_distance": 0.285
           },
           "USA": {
             "chips": 14,
-            "standard_iou": 0.5433326617457613,
-            "adapted_iou": 0.5387954008985,
-            "gain": -0.00453726084726136,
+            "seeds": 5,
+            "standard_iou": 0.5144348660059469,
+            "standard_std": 0.03834492666581749,
+            "blind_adapted_iou": 0.5213442062398186,
+            "blind_gain": 0.006909340233871686,
+            "adapted_iou": 0.5178011025374089,
+            "adapted_std": 0.03969197858143297,
+            "gain": 0.0033662365314619525,
+            "accepted_seeds": 4,
+            "gate_reasons": {
+              "accepted": 4,
+              "foreground_collapse": 1
+            },
+            "domain_shift": {
+              "distance": 0.1713,
+              "shift_detected": false,
+              "target_means": [
+                0.5968,
+                0.4385
+              ],
+              "target_stds": [
+                0.085,
+                0.089
+              ],
+              "source_means": [
+                0.6146,
+                0.4446
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908
+              ]
+            },
             "domain_shift_distance": 0.1713
           }
         }
       },
       "s2": {
         "modality": "s2",
+        "seeds": 5,
         "source_means": [
           0.1525,
           0.1277,
@@ -1391,11 +1641,19 @@
         ],
         "bolivia": {
           "chips": 15,
-          "standard_iou": 0.8018484559524682,
-          "adapted_iou": 0.7981182628201134,
-          "gain": -0.0037301931323547866,
-          "standard_f1": 0.8900287405453376,
-          "adapted_f1": 0.8877261071453323,
+          "seeds": 5,
+          "standard_iou": 0.8008815829685347,
+          "standard_std": 0.005804370615307117,
+          "blind_adapted_iou": 0.7722817728351634,
+          "blind_gain": -0.028599810133371317,
+          "adapted_iou": 0.8034352314386303,
+          "adapted_std": 0.004751976825367469,
+          "gain": 0.0025536484700955375,
+          "accepted_seeds": 2,
+          "gate_reasons": {
+            "accepted": 2,
+            "foreground_collapse": 3
+          },
           "domain_shift": {
             "distance": 1.8105,
             "shift_detected": true,
@@ -1459,22 +1717,22 @@
               0.0561,
               0.0396
             ]
-          },
-          "per_event": {
-            "Bolivia": {
-              "standard_iou": 0.8018484559524682,
-              "adapted_iou": 0.7981182628201134,
-              "gain": -0.0037301931323547866
-            }
           }
         },
         "test": {
           "chips": 90,
-          "standard_iou": 0.8498623306674755,
-          "adapted_iou": 0.8469773070139056,
-          "gain": -0.002885023653569907,
-          "standard_f1": 0.918838463358324,
-          "adapted_f1": 0.9171496626379816,
+          "seeds": 5,
+          "standard_iou": 0.8451260465663349,
+          "standard_std": 0.006156834381164728,
+          "blind_adapted_iou": 0.832014584990271,
+          "blind_gain": -0.01311146157606391,
+          "adapted_iou": 0.8451260465663349,
+          "adapted_std": 0.006156834381164728,
+          "gain": 0.0,
+          "accepted_seeds": 0,
+          "gate_reasons": {
+            "foreground_collapse": 5
+          },
           "domain_shift": {
             "distance": 0.2117,
             "shift_detected": false,
@@ -1538,135 +1796,816 @@
               0.0561,
               0.0396
             ]
-          },
-          "per_event": {
-            "Ghana": {
-              "standard_iou": 0.5688265283890366,
-              "adapted_iou": 0.5437822168459368,
-              "gain": -0.02504431154309983
-            },
-            "India": {
-              "standard_iou": 0.9006469494369511,
-              "adapted_iou": 0.8987256167966298,
-              "gain": -0.0019213326403213493
-            },
-            "Mekong": {
-              "standard_iou": 0.935073712077781,
-              "adapted_iou": 0.9349486461251167,
-              "gain": -0.00012506595266426057
-            },
-            "Nigeria": {
-              "standard_iou": 0.9394751403051143,
-              "adapted_iou": 0.9398676566037139,
-              "gain": 0.0003925162985995989
-            },
-            "Pakistan": {
-              "standard_iou": 0.8028937223359193,
-              "adapted_iou": 0.7786025441655157,
-              "gain": -0.024291178170403604
-            },
-            "Paraguay": {
-              "standard_iou": 0.7284982663106293,
-              "adapted_iou": 0.7276690413698288,
-              "gain": -0.0008292249408005103
-            },
-            "Somalia": {
-              "standard_iou": 0.8172310175304474,
-              "adapted_iou": 0.819119205936205,
-              "gain": 0.0018881884057576626
-            },
-            "Spain": {
-              "standard_iou": 0.8527578921769793,
-              "adapted_iou": 0.8559322033898306,
-              "gain": 0.0031743112128512774
-            },
-            "Sri-Lanka": {
-              "standard_iou": 0.9284148227166775,
-              "adapted_iou": 0.9295366496203317,
-              "gain": 0.001121826903654144
-            },
-            "USA": {
-              "standard_iou": 0.7865823904358169,
-              "adapted_iou": 0.7993319890066256,
-              "gain": 0.012749598570808707
-            }
           }
         },
         "events": {
           "Ghana": {
             "chips": 11,
-            "standard_iou": 0.5688265283890366,
-            "adapted_iou": 0.6017646315257237,
-            "gain": 0.0329381031366871,
+            "seeds": 5,
+            "standard_iou": 0.5463170152523912,
+            "standard_std": 0.029862559901794223,
+            "blind_adapted_iou": 0.6159483597760228,
+            "blind_gain": 0.06963134452363162,
+            "adapted_iou": 0.5750767428442537,
+            "adapted_std": 0.026660961819026784,
+            "gain": 0.028759727591862516,
+            "accepted_seeds": 5,
+            "gate_reasons": {
+              "accepted": 5
+            },
+            "domain_shift": {
+              "distance": 0.6299,
+              "shift_detected": true,
+              "target_means": [
+                0.1544,
+                0.1296,
+                0.1278,
+                0.1021,
+                0.1362,
+                0.2471,
+                0.2944,
+                0.2705,
+                0.3222,
+                0.0438,
+                0.0037,
+                0.1925,
+                0.1021
+              ],
+              "target_stds": [
+                0.0103,
+                0.0123,
+                0.0131,
+                0.0162,
+                0.0161,
+                0.0352,
+                0.044,
+                0.0432,
+                0.0508,
+                0.0084,
+                0.0007,
+                0.0352,
+                0.0253
+              ],
+              "source_means": [
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.3031,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 0.6299
           },
           "India": {
             "chips": 14,
-            "standard_iou": 0.9006469494369511,
-            "adapted_iou": 0.8546876992822938,
-            "gain": -0.045959250154657294,
+            "seeds": 5,
+            "standard_iou": 0.8955874923612919,
+            "standard_std": 0.006110755351448239,
+            "blind_adapted_iou": 0.795732184005605,
+            "blind_gain": -0.0998553083556869,
+            "adapted_iou": 0.8955874923612919,
+            "adapted_std": 0.006110755351448239,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 1.1881,
+              "shift_detected": true,
+              "target_means": [
+                0.1404,
+                0.1136,
+                0.1105,
+                0.085,
+                0.1085,
+                0.2152,
+                0.2682,
+                0.2382,
+                0.2874,
+                0.0206,
+                0.0009,
+                0.1472,
+                0.0679
+              ],
+              "target_stds": [
+                0.0179,
+                0.0198,
+                0.0224,
+                0.0295,
+                0.0252,
+                0.0596,
+                0.078,
+                0.0756,
+                0.0916,
+                0.0058,
+                0.0002,
+                0.0652,
+                0.04
+              ],
+              "source_means": [
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.3031,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 1.1881
           },
           "Mekong": {
             "chips": 6,
-            "standard_iou": 0.935073712077781,
-            "adapted_iou": 0.9153317364629618,
-            "gain": -0.019741975614819163,
+            "seeds": 5,
+            "standard_iou": 0.9321161364359933,
+            "standard_std": 0.005111901242338715,
+            "blind_adapted_iou": 0.916089767692519,
+            "blind_gain": -0.016026368743474295,
+            "adapted_iou": 0.9327272344308379,
+            "adapted_std": 0.004738040783278223,
+            "gain": 0.0006110979948446005,
+            "accepted_seeds": 5,
+            "gate_reasons": {
+              "accepted": 5
+            },
+            "domain_shift": {
+              "distance": 0.7352,
+              "shift_detected": true,
+              "target_means": [
+                0.1417,
+                0.1157,
+                0.1169,
+                0.0953,
+                0.1258,
+                0.2397,
+                0.2953,
+                0.2675,
+                0.3231,
+                0.0309,
+                0.0022,
+                0.1897,
+                0.0914
+              ],
+              "target_stds": [
+                0.0209,
+                0.0238,
+                0.0269,
+                0.0388,
+                0.0323,
+                0.0506,
+                0.0663,
+                0.0637,
+                0.0756,
+                0.008,
+                0.0015,
+                0.0539,
+                0.0378
+              ],
+              "source_means": [
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.3031,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 0.7352
           },
           "Nigeria": {
             "chips": 4,
-            "standard_iou": 0.9394751403051143,
-            "adapted_iou": 0.9341059629042158,
-            "gain": -0.005369177400898484,
+            "seeds": 5,
+            "standard_iou": 0.9368089214969617,
+            "standard_std": 0.0032581442903106017,
+            "blind_adapted_iou": 0.9284991745692962,
+            "blind_gain": -0.008309746927665507,
+            "adapted_iou": 0.9368089214969617,
+            "adapted_std": 0.0032581442903106017,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 0.6979,
+              "shift_detected": true,
+              "target_means": [
+                0.1586,
+                0.135,
+                0.1374,
+                0.1257,
+                0.1544,
+                0.2528,
+                0.2978,
+                0.2717,
+                0.321,
+                0.0418,
+                0.0038,
+                0.2352,
+                0.1391
+              ],
+              "target_stds": [
+                0.0145,
+                0.0171,
+                0.0208,
+                0.0323,
+                0.0249,
+                0.0413,
+                0.0523,
+                0.0523,
+                0.0652,
+                0.01,
+                0.0012,
+                0.0699,
+                0.0533
+              ],
+              "source_means": [
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.3031,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 0.6979
           },
           "Pakistan": {
             "chips": 6,
-            "standard_iou": 0.8028937223359193,
-            "adapted_iou": 0.39523408076679895,
-            "gain": -0.4076596415691203,
+            "seeds": 5,
+            "standard_iou": 0.8231807911552651,
+            "standard_std": 0.019360388232771406,
+            "blind_adapted_iou": 0.3129026508829011,
+            "blind_gain": -0.510278140272364,
+            "adapted_iou": 0.8231807911552651,
+            "adapted_std": 0.019360388232771406,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 1.8704,
+              "shift_detected": true,
+              "target_means": [
+                0.2034,
+                0.1877,
+                0.1861,
+                0.1889,
+                0.1879,
+                0.2315,
+                0.2632,
+                0.2316,
+                0.275,
+                0.0337,
+                0.0029,
+                0.2452,
+                0.1709
+              ],
+              "target_stds": [
+                0.0114,
+                0.0146,
+                0.0181,
+                0.0263,
+                0.0232,
+                0.0297,
+                0.037,
+                0.0351,
+                0.0426,
+                0.0064,
+                0.0011,
+                0.0513,
+                0.044
+              ],
+              "source_means": [
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.3031,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 1.8704
           },
           "Paraguay": {
             "chips": 14,
-            "standard_iou": 0.7284982663106293,
-            "adapted_iou": 0.530536584794911,
-            "gain": -0.19796168151571836,
+            "seeds": 5,
+            "standard_iou": 0.7289441030189786,
+            "standard_std": 0.01294298127355107,
+            "blind_adapted_iou": 0.5549927500960745,
+            "blind_gain": -0.1739513529229041,
+            "adapted_iou": 0.7126079909766765,
+            "adapted_std": 0.01857706365774515,
+            "gain": -0.01633611204230212,
+            "accepted_seeds": 5,
+            "gate_reasons": {
+              "accepted": 5
+            },
+            "domain_shift": {
+              "distance": 1.0115,
+              "shift_detected": true,
+              "target_means": [
+                0.1456,
+                0.1178,
+                0.1101,
+                0.0862,
+                0.1153,
+                0.2174,
+                0.2714,
+                0.251,
+                0.2977,
+                0.0425,
+                0.0143,
+                0.1779,
+                0.0897
+              ],
+              "target_stds": [
+                0.0072,
+                0.0088,
+                0.0114,
+                0.0171,
+                0.0184,
+                0.0487,
+                0.0679,
+                0.0656,
+                0.0777,
+                0.007,
+                0.0016,
+                0.052,
+                0.032
+              ],
+              "source_means": [
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.3031,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 1.0115
           },
           "Somalia": {
             "chips": 6,
-            "standard_iou": 0.8172223401996177,
-            "adapted_iou": 0.6255068331455463,
-            "gain": -0.19171550705407137,
+            "seeds": 5,
+            "standard_iou": 0.799039740206989,
+            "standard_std": 0.012409429717555,
+            "blind_adapted_iou": 0.6889285434567227,
+            "blind_gain": -0.11011119675026626,
+            "adapted_iou": 0.7959555709120304,
+            "adapted_std": 0.00796974815249358,
+            "gain": -0.003084169294958583,
+            "accepted_seeds": 2,
+            "gate_reasons": {
+              "accepted": 2,
+              "foreground_collapse": 3
+            },
+            "domain_shift": {
+              "distance": 1.1369,
+              "shift_detected": true,
+              "target_means": [
+                0.152,
+                0.1285,
+                0.1337,
+                0.144,
+                0.1642,
+                0.2384,
+                0.2747,
+                0.249,
+                0.2965,
+                0.031,
+                0.0037,
+                0.2467,
+                0.1493
+              ],
+              "target_stds": [
+                0.0259,
+                0.0271,
+                0.034,
+                0.0529,
+                0.051,
+                0.0717,
+                0.0832,
+                0.0782,
+                0.0949,
+                0.0086,
+                0.0004,
+                0.0902,
+                0.0627
+              ],
+              "source_means": [
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.3031,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 1.1369
           },
           "Spain": {
             "chips": 6,
-            "standard_iou": 0.8527578921769793,
-            "adapted_iou": 0.6594790513117146,
-            "gain": -0.1932788408652647,
+            "seeds": 5,
+            "standard_iou": 0.8480250841861299,
+            "standard_std": 0.006242441249483723,
+            "blind_adapted_iou": 0.6202359738292467,
+            "blind_gain": -0.2277891103568832,
+            "adapted_iou": 0.8480250841861299,
+            "adapted_std": 0.006242441249483723,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 1.0738,
+              "shift_detected": true,
+              "target_means": [
+                0.1511,
+                0.1298,
+                0.1296,
+                0.1267,
+                0.1445,
+                0.1824,
+                0.2102,
+                0.1946,
+                0.2213,
+                0.0372,
+                0.0012,
+                0.1703,
+                0.1086
+              ],
+              "target_stds": [
+                0.0158,
+                0.0259,
+                0.0331,
+                0.047,
+                0.0424,
+                0.0517,
+                0.0606,
+                0.0611,
+                0.0693,
+                0.0099,
+                0.0001,
+                0.073,
+                0.0566
+              ],
+              "source_means": [
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.3031,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 1.0738
           },
           "Sri-Lanka": {
             "chips": 9,
-            "standard_iou": 0.9284148227166775,
-            "adapted_iou": 0.9077346215646148,
-            "gain": -0.020680201152062705,
+            "seeds": 5,
+            "standard_iou": 0.917484762348649,
+            "standard_std": 0.017560756720939354,
+            "blind_adapted_iou": 0.9038198004435565,
+            "blind_gain": -0.013664961905092476,
+            "adapted_iou": 0.917484762348649,
+            "adapted_std": 0.017560756720939354,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 0.997,
+              "shift_detected": true,
+              "target_means": [
+                0.1569,
+                0.1311,
+                0.1202,
+                0.098,
+                0.1182,
+                0.2028,
+                0.2424,
+                0.2251,
+                0.2649,
+                0.0446,
+                0.0116,
+                0.1531,
+                0.0855
+              ],
+              "target_stds": [
+                0.0204,
+                0.0197,
+                0.0219,
+                0.0279,
+                0.0274,
+                0.0473,
+                0.0597,
+                0.0557,
+                0.0682,
+                0.0137,
+                0.0058,
+                0.051,
+                0.0335
+              ],
+              "source_means": [
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.3031,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 0.997
           },
           "USA": {
             "chips": 14,
-            "standard_iou": 0.7865823904358169,
-            "adapted_iou": 0.7780754921029481,
-            "gain": -0.008506898332868773,
+            "seeds": 5,
+            "standard_iou": 0.7924819733639274,
+            "standard_std": 0.008310335642508522,
+            "blind_adapted_iou": 0.7336400186068616,
+            "blind_gain": -0.058841954757065884,
+            "adapted_iou": 0.7854574657792055,
+            "adapted_std": 0.010500285842403588,
+            "gain": -0.007024507584721951,
+            "accepted_seeds": 4,
+            "gate_reasons": {
+              "foreground_collapse": 1,
+              "accepted": 4
+            },
+            "domain_shift": {
+              "distance": 1.0977,
+              "shift_detected": true,
+              "target_means": [
+                0.1292,
+                0.1066,
+                0.1056,
+                0.0884,
+                0.1262,
+                0.2341,
+                0.2809,
+                0.276,
+                0.3085,
+                0.0854,
+                0.002,
+                0.2044,
+                0.1166
+              ],
+              "target_stds": [
+                0.0121,
+                0.0194,
+                0.02,
+                0.0351,
+                0.026,
+                0.054,
+                0.0728,
+                0.0739,
+                0.078,
+                0.0167,
+                0.0007,
+                0.0526,
+                0.0446
+              ],
+              "source_means": [
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.3031,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 1.0977
           }
         }
       },
       "s1s2": {
         "modality": "s1s2",
+        "seeds": 5,
         "source_means": [
           0.6146,
           0.4446,
@@ -1703,11 +2642,19 @@
         ],
         "bolivia": {
           "chips": 15,
-          "standard_iou": 0.7364023352751792,
-          "adapted_iou": 0.6771982530928474,
-          "gain": -0.05920408218233175,
-          "standard_f1": 0.848193209966487,
-          "adapted_f1": 0.8075351281150644,
+          "seeds": 5,
+          "standard_iou": 0.7567664867769748,
+          "standard_std": 0.024018251426717565,
+          "blind_adapted_iou": 0.7398792790420812,
+          "blind_gain": -0.016887207734893606,
+          "adapted_iou": 0.764267918260674,
+          "adapted_std": 0.023153501548165915,
+          "gain": 0.007501431483699195,
+          "accepted_seeds": 2,
+          "gate_reasons": {
+            "foreground_collapse": 3,
+            "accepted": 2
+          },
           "domain_shift": {
             "distance": 1.591,
             "shift_detected": true,
@@ -1779,22 +2726,22 @@
               0.0561,
               0.0396
             ]
-          },
-          "per_event": {
-            "Bolivia": {
-              "standard_iou": 0.7364023352751792,
-              "adapted_iou": 0.6771982530928474,
-              "gain": -0.05920408218233175
-            }
           }
         },
         "test": {
           "chips": 90,
-          "standard_iou": 0.8400120025807037,
-          "adapted_iou": 0.8124638872026633,
-          "gain": -0.027548115378040472,
-          "standard_f1": 0.9130505685860171,
-          "adapted_f1": 0.8965297382632115,
+          "seeds": 5,
+          "standard_iou": 0.8342048775521785,
+          "standard_std": 0.008214604530313842,
+          "blind_adapted_iou": 0.8238512517042472,
+          "blind_gain": -0.010353625847931314,
+          "adapted_iou": 0.8342048775521785,
+          "adapted_std": 0.008214604530313842,
+          "gain": 0.0,
+          "accepted_seeds": 0,
+          "gate_reasons": {
+            "foreground_collapse": 5
+          },
           "domain_shift": {
             "distance": 0.1997,
             "shift_detected": false,
@@ -1866,129 +2813,888 @@
               0.0561,
               0.0396
             ]
-          },
-          "per_event": {
-            "Ghana": {
-              "standard_iou": 0.6009307799871505,
-              "adapted_iou": 0.5399482077143246,
-              "gain": -0.060982572272825886
-            },
-            "India": {
-              "standard_iou": 0.8887997589246682,
-              "adapted_iou": 0.8661501604117836,
-              "gain": -0.022649598512884617
-            },
-            "Mekong": {
-              "standard_iou": 0.9289267518428883,
-              "adapted_iou": 0.9221015426875858,
-              "gain": -0.006825209155302492
-            },
-            "Nigeria": {
-              "standard_iou": 0.9407603331885832,
-              "adapted_iou": 0.9401539627458019,
-              "gain": -0.0006063704427813343
-            },
-            "Pakistan": {
-              "standard_iou": 0.8207635840703805,
-              "adapted_iou": 0.7027759895437077,
-              "gain": -0.11798759452667285
-            },
-            "Paraguay": {
-              "standard_iou": 0.7239187883329717,
-              "adapted_iou": 0.6358359550215809,
-              "gain": -0.08808283331139088
-            },
-            "Somalia": {
-              "standard_iou": 0.7839263571593703,
-              "adapted_iou": 0.7026414504532666,
-              "gain": -0.08128490670610367
-            },
-            "Spain": {
-              "standard_iou": 0.8341013824884793,
-              "adapted_iou": 0.8295830374888811,
-              "gain": -0.004518344999598245
-            },
-            "Sri-Lanka": {
-              "standard_iou": 0.9078374763042325,
-              "adapted_iou": 0.9122847462544295,
-              "gain": 0.004447269950196953
-            },
-            "USA": {
-              "standard_iou": 0.7395372757987672,
-              "adapted_iou": 0.774015552485759,
-              "gain": 0.03447827668699188
-            }
           }
         },
         "events": {
           "Ghana": {
             "chips": 11,
-            "standard_iou": 0.6009307799871505,
-            "adapted_iou": 0.6473942641493698,
-            "gain": 0.04646348416221935,
+            "seeds": 5,
+            "standard_iou": 0.6114644813163326,
+            "standard_std": 0.015886949492793092,
+            "blind_adapted_iou": 0.6497300575050671,
+            "blind_gain": 0.038265576188734496,
+            "adapted_iou": 0.6242850980335121,
+            "adapted_std": 0.01776660360229854,
+            "gain": 0.01282061671717949,
+            "accepted_seeds": 5,
+            "gate_reasons": {
+              "accepted": 5
+            },
+            "domain_shift": {
+              "distance": 0.5796,
+              "shift_detected": true,
+              "target_means": [
+                0.6215,
+                0.4496,
+                0.1544,
+                0.1296,
+                0.1278,
+                0.1021,
+                0.1362,
+                0.2471,
+                0.2944,
+                0.2705,
+                0.3222,
+                0.0438,
+                0.0037,
+                0.1925,
+                0.1021
+              ],
+              "target_stds": [
+                0.0658,
+                0.0753,
+                0.0103,
+                0.0123,
+                0.0131,
+                0.0162,
+                0.0161,
+                0.0352,
+                0.044,
+                0.0432,
+                0.0508,
+                0.0084,
+                0.0007,
+                0.0352,
+                0.0253
+              ],
+              "source_means": [
+                0.6146,
+                0.4446,
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.303,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908,
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 0.5796
           },
           "India": {
             "chips": 14,
-            "standard_iou": 0.8887997589246682,
-            "adapted_iou": 0.8136372158731682,
-            "gain": -0.07516254305150005,
+            "seeds": 5,
+            "standard_iou": 0.8825419548501959,
+            "standard_std": 0.005913172018153492,
+            "blind_adapted_iou": 0.8253984309177448,
+            "blind_gain": -0.057143523932451146,
+            "adapted_iou": 0.8825419548501959,
+            "adapted_std": 0.005913172018153492,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 1.0707,
+              "shift_detected": true,
+              "target_means": [
+                0.6103,
+                0.4435,
+                0.1404,
+                0.1136,
+                0.1105,
+                0.085,
+                0.1085,
+                0.2152,
+                0.2682,
+                0.2382,
+                0.2874,
+                0.0206,
+                0.0009,
+                0.1472,
+                0.0679
+              ],
+              "target_stds": [
+                0.1079,
+                0.112,
+                0.0179,
+                0.0198,
+                0.0224,
+                0.0295,
+                0.0252,
+                0.0596,
+                0.078,
+                0.0756,
+                0.0916,
+                0.0058,
+                0.0002,
+                0.0652,
+                0.04
+              ],
+              "source_means": [
+                0.6146,
+                0.4446,
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.303,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908,
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 1.0707
           },
           "Mekong": {
             "chips": 6,
-            "standard_iou": 0.9289221243770274,
-            "adapted_iou": 0.9271927948264014,
-            "gain": -0.001729329550625991,
+            "seeds": 5,
+            "standard_iou": 0.9266421842821589,
+            "standard_std": 0.007276462971479169,
+            "blind_adapted_iou": 0.9080501750999717,
+            "blind_gain": -0.018592009182187286,
+            "adapted_iou": 0.926495329285641,
+            "adapted_std": 0.007279605528609398,
+            "gain": -0.0001468549965178978,
+            "accepted_seeds": 5,
+            "gate_reasons": {
+              "accepted": 5
+            },
+            "domain_shift": {
+              "distance": 0.6675,
+              "shift_detected": true,
+              "target_means": [
+                0.6275,
+                0.4649,
+                0.1417,
+                0.1157,
+                0.1169,
+                0.0953,
+                0.1258,
+                0.2397,
+                0.2953,
+                0.2675,
+                0.3231,
+                0.0309,
+                0.0022,
+                0.1897,
+                0.0914
+              ],
+              "target_stds": [
+                0.0795,
+                0.0867,
+                0.0209,
+                0.0238,
+                0.0269,
+                0.0388,
+                0.0323,
+                0.0506,
+                0.0663,
+                0.0637,
+                0.0756,
+                0.008,
+                0.0015,
+                0.0539,
+                0.0378
+              ],
+              "source_means": [
+                0.6146,
+                0.4446,
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.303,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908,
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 0.6675
           },
           "Nigeria": {
             "chips": 4,
-            "standard_iou": 0.9407603331885832,
-            "adapted_iou": 0.9327878480686764,
-            "gain": -0.00797248511990678,
+            "seeds": 5,
+            "standard_iou": 0.9394935808783775,
+            "standard_std": 0.0014676611979123888,
+            "blind_adapted_iou": 0.9367688106421431,
+            "blind_gain": -0.0027247702362344084,
+            "adapted_iou": 0.9394935808783775,
+            "adapted_std": 0.0014676611979123888,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 0.6615,
+              "shift_detected": true,
+              "target_means": [
+                0.5823,
+                0.419,
+                0.1587,
+                0.1353,
+                0.1377,
+                0.126,
+                0.1545,
+                0.2528,
+                0.2977,
+                0.2717,
+                0.3208,
+                0.0418,
+                0.0038,
+                0.2353,
+                0.1393
+              ],
+              "target_stds": [
+                0.0798,
+                0.0959,
+                0.0144,
+                0.017,
+                0.0207,
+                0.0322,
+                0.0247,
+                0.041,
+                0.052,
+                0.0519,
+                0.0649,
+                0.0098,
+                0.0011,
+                0.0695,
+                0.053
+              ],
+              "source_means": [
+                0.6146,
+                0.4446,
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.303,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908,
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 0.6615
           },
           "Pakistan": {
             "chips": 6,
-            "standard_iou": 0.8207635840703805,
-            "adapted_iou": 0.2517867729782973,
-            "gain": -0.5689768110920832,
+            "seeds": 5,
+            "standard_iou": 0.7605581304279152,
+            "standard_std": 0.0476902312805855,
+            "blind_adapted_iou": 0.30295675473966516,
+            "blind_gain": -0.45760137568825004,
+            "adapted_iou": 0.7605581304279152,
+            "adapted_std": 0.0476902312805855,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 1.6794,
+              "shift_detected": true,
+              "target_means": [
+                0.6127,
+                0.3943,
+                0.2034,
+                0.1877,
+                0.1861,
+                0.1889,
+                0.1879,
+                0.2315,
+                0.2632,
+                0.2316,
+                0.275,
+                0.0337,
+                0.0029,
+                0.2452,
+                0.1709
+              ],
+              "target_stds": [
+                0.0946,
+                0.1038,
+                0.0114,
+                0.0146,
+                0.0181,
+                0.0263,
+                0.0232,
+                0.0297,
+                0.037,
+                0.0351,
+                0.0426,
+                0.0064,
+                0.0011,
+                0.0513,
+                0.044
+              ],
+              "source_means": [
+                0.6146,
+                0.4446,
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.303,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908,
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 1.6794
           },
           "Paraguay": {
             "chips": 14,
-            "standard_iou": 0.7239187883329717,
-            "adapted_iou": 0.7031253145242783,
-            "gain": -0.020793473808693452,
+            "seeds": 5,
+            "standard_iou": 0.7381511572716223,
+            "standard_std": 0.017523477742459284,
+            "blind_adapted_iou": 0.6811544317754374,
+            "blind_gain": -0.05699672549618484,
+            "adapted_iou": 0.7431179096600155,
+            "adapted_std": 0.007503519444738259,
+            "gain": 0.00496675238839317,
+            "accepted_seeds": 5,
+            "gate_reasons": {
+              "accepted": 5
+            },
+            "domain_shift": {
+              "distance": 0.8862,
+              "shift_detected": true,
+              "target_means": [
+                0.6206,
+                0.4473,
+                0.1456,
+                0.1178,
+                0.1101,
+                0.0862,
+                0.1153,
+                0.2174,
+                0.2714,
+                0.251,
+                0.2977,
+                0.0425,
+                0.0143,
+                0.1779,
+                0.0897
+              ],
+              "target_stds": [
+                0.0838,
+                0.0923,
+                0.0072,
+                0.0088,
+                0.0114,
+                0.0171,
+                0.0184,
+                0.0487,
+                0.0679,
+                0.0656,
+                0.0777,
+                0.007,
+                0.0016,
+                0.052,
+                0.032
+              ],
+              "source_means": [
+                0.6146,
+                0.4446,
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.303,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908,
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 0.8862
           },
           "Somalia": {
             "chips": 6,
-            "standard_iou": 0.7839263571593703,
-            "adapted_iou": 0.6372362315033709,
-            "gain": -0.14669012565599937,
+            "seeds": 5,
+            "standard_iou": 0.7837583636805836,
+            "standard_std": 0.022597100682919362,
+            "blind_adapted_iou": 0.6873391419342744,
+            "blind_gain": -0.09641922174630924,
+            "adapted_iou": 0.7837583636805836,
+            "adapted_std": 0.022597100682919362,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 1.0132,
+              "shift_detected": true,
+              "target_means": [
+                0.5903,
+                0.4445,
+                0.152,
+                0.1285,
+                0.1337,
+                0.144,
+                0.1642,
+                0.2384,
+                0.2747,
+                0.249,
+                0.2965,
+                0.031,
+                0.0037,
+                0.2467,
+                0.1493
+              ],
+              "target_stds": [
+                0.0738,
+                0.0886,
+                0.0259,
+                0.0271,
+                0.034,
+                0.0529,
+                0.051,
+                0.0717,
+                0.0832,
+                0.0782,
+                0.0949,
+                0.0086,
+                0.0004,
+                0.0902,
+                0.0627
+              ],
+              "source_means": [
+                0.6146,
+                0.4446,
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.303,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908,
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 1.0132
           },
           "Spain": {
             "chips": 6,
-            "standard_iou": 0.8341009667670688,
-            "adapted_iou": 0.6895049790254743,
-            "gain": -0.14459598774159454,
+            "seeds": 5,
+            "standard_iou": 0.8307707735084728,
+            "standard_std": 0.005078911529348498,
+            "blind_adapted_iou": 0.7343060578017888,
+            "blind_gain": -0.09646471570668402,
+            "adapted_iou": 0.8307707735084728,
+            "adapted_std": 0.005078911529348498,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 1.0769,
+              "shift_detected": true,
+              "target_means": [
+                0.5654,
+                0.3829,
+                0.1511,
+                0.1298,
+                0.1296,
+                0.1267,
+                0.1445,
+                0.1824,
+                0.2102,
+                0.1946,
+                0.2213,
+                0.0372,
+                0.0012,
+                0.1703,
+                0.1086
+              ],
+              "target_stds": [
+                0.1249,
+                0.1261,
+                0.0158,
+                0.0259,
+                0.0331,
+                0.047,
+                0.0424,
+                0.0517,
+                0.0606,
+                0.0611,
+                0.0693,
+                0.0099,
+                0.0001,
+                0.073,
+                0.0566
+              ],
+              "source_means": [
+                0.6146,
+                0.4446,
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.303,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908,
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 1.0769
           },
           "Sri-Lanka": {
             "chips": 9,
-            "standard_iou": 0.9078374763042325,
-            "adapted_iou": 0.8994086705670543,
-            "gain": -0.008428805737178191,
+            "seeds": 5,
+            "standard_iou": 0.900619018221376,
+            "standard_std": 0.01130083440883261,
+            "blind_adapted_iou": 0.9091966066384194,
+            "blind_gain": 0.00857758841704337,
+            "adapted_iou": 0.900619018221376,
+            "adapted_std": 0.01130083440883261,
+            "gain": 0.0,
+            "accepted_seeds": 0,
+            "gate_reasons": {
+              "foreground_collapse": 5
+            },
+            "domain_shift": {
+              "distance": 0.902,
+              "shift_detected": true,
+              "target_means": [
+                0.641,
+                0.4561,
+                0.1569,
+                0.1311,
+                0.1202,
+                0.098,
+                0.1182,
+                0.2028,
+                0.2424,
+                0.2251,
+                0.2649,
+                0.0446,
+                0.0116,
+                0.1531,
+                0.0855
+              ],
+              "target_stds": [
+                0.0773,
+                0.085,
+                0.0204,
+                0.0197,
+                0.0219,
+                0.0279,
+                0.0274,
+                0.0473,
+                0.0597,
+                0.0557,
+                0.0682,
+                0.0137,
+                0.0058,
+                0.051,
+                0.0335
+              ],
+              "source_means": [
+                0.6146,
+                0.4446,
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.303,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908,
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 0.902
           },
           "USA": {
             "chips": 14,
-            "standard_iou": 0.7395372757987672,
-            "adapted_iou": 0.7455878438172255,
-            "gain": 0.00605056801845838,
+            "seeds": 5,
+            "standard_iou": 0.7520522793748182,
+            "standard_std": 0.019062252739765768,
+            "blind_adapted_iou": 0.7598064343727122,
+            "blind_gain": 0.007754154997894003,
+            "adapted_iou": 0.752122194188757,
+            "adapted_std": 0.01864213072748028,
+            "gain": 6.99148139388095e-05,
+            "accepted_seeds": 2,
+            "gate_reasons": {
+              "accepted": 2,
+              "foreground_collapse": 3
+            },
+            "domain_shift": {
+              "distance": 0.9741,
+              "shift_detected": true,
+              "target_means": [
+                0.5968,
+                0.4385,
+                0.1292,
+                0.1066,
+                0.1056,
+                0.0884,
+                0.1262,
+                0.2341,
+                0.2809,
+                0.276,
+                0.3085,
+                0.0854,
+                0.002,
+                0.2044,
+                0.1166
+              ],
+              "target_stds": [
+                0.085,
+                0.089,
+                0.0121,
+                0.0194,
+                0.02,
+                0.0351,
+                0.026,
+                0.054,
+                0.0728,
+                0.0739,
+                0.078,
+                0.0167,
+                0.0007,
+                0.0526,
+                0.0446
+              ],
+              "source_means": [
+                0.6146,
+                0.4446,
+                0.1525,
+                0.1277,
+                0.1249,
+                0.1082,
+                0.1353,
+                0.2321,
+                0.2793,
+                0.2574,
+                0.303,
+                0.0457,
+                0.0061,
+                0.1938,
+                0.1075
+              ],
+              "source_stds": [
+                0.0819,
+                0.0908,
+                0.0156,
+                0.0182,
+                0.0211,
+                0.0308,
+                0.0273,
+                0.0505,
+                0.0651,
+                0.063,
+                0.0738,
+                0.0102,
+                0.0015,
+                0.0561,
+                0.0396
+              ]
+            },
             "domain_shift_distance": 0.9741
           }
         }
@@ -2004,23 +3710,26 @@
             "input": "Sentinel-1 (SAR)",
             "training": "None (unsupervised threshold)",
             "test_iou": 0.3591,
-            "bolivia_iou": 0.33
+            "bolivia_iou": null,
+            "metric_note": "All Water (AW) IoU on 10-event test split"
           },
           "fcnn_s1_hand": {
-            "source": "Bonafilia et al. (2020) Table 1 & 2",
-            "architecture": "FCNN (10-layer fully convolutional)",
+            "source": "Bonafilia et al. (2020) Table 1",
+            "architecture": "FCNN (fully convolutional)",
             "input": "Sentinel-1 (SAR)",
             "training": "252 hand-labelled chips",
             "test_iou": 0.3125,
-            "bolivia_iou": 0.3296
+            "bolivia_iou": null,
+            "metric_note": "All Water (AW) IoU on 10-event test split"
           },
           "fcnn_s1_weak": {
-            "source": "Bonafilia et al. (2020) Table 1",
+            "source": "Bonafilia et al. (2020) Table 1 & 2",
             "architecture": "FCNN",
             "input": "Sentinel-1 (SAR)",
             "training": "4,446 weakly-labelled SAR chips",
             "test_iou": 0.3092,
-            "bolivia_iou": 0.315
+            "bolivia_iou": 0.3871,
+            "metric_note": "AW IoU (Bolivia FW IoU = 0.3296; weak pool includes Bolivia region)"
           },
           "fcnn_s2_weak": {
             "source": "Bonafilia et al. (2020) Table 1",
@@ -2028,20 +3737,22 @@
             "input": "Sentinel-2 (Optical)",
             "training": "4,446 weakly-labelled optical chips",
             "test_iou": 0.4084,
-            "bolivia_iou": 0.38
+            "bolivia_iou": null,
+            "metric_note": "All Water (AW) IoU on 10-event test split"
           }
         }
       },
       "prithvi_100m": {
-        "citation": "NASA & IBM, 2023 / arXiv:2412.02732",
+        "citation": "NASA & IBM (Prithvi-EO-1.0-100M-sen1floods11)",
         "models": {
           "prithvi_100m_s2": {
             "source": "Prithvi-EO-1.0-100M-sen1floods11",
             "architecture": "ViT-B (100M foundation model)",
-            "input": "Sentinel-2 (6-band Optical)",
-            "training": "Pretrained on 4.2M scenes + fine-tuned on Sen1Floods11",
+            "input": "Sentinel-2 (6 HLS bands)",
+            "training": "Pretrained HLS + fine-tuned on Sen1Floods11",
             "test_iou": 0.8046,
-            "bolivia_iou": 0.7795
+            "bolivia_iou": 0.7795,
+            "metric_note": "Water/Flood class IoU (2-class mIoU = 0.8868 test, 0.8666 Bolivia)"
           }
         }
       }
@@ -5053,7 +6764,7 @@
     {
       "check": "Domain-shift aware adaptation evaluated",
       "ok": true,
-      "detail": "AdaBN test-time adaptation on Bolivia (+0.068 IoU gain)"
+      "detail": "Selective AdaBN on Bolivia (+0.024 5-seed IoU gain; vs blind -0.008)"
     }
   ]
 }
